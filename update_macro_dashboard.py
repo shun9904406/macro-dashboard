@@ -36,6 +36,7 @@ def fetch_yf_latest(ticker: str) -> float:
 def collect_indicators() -> dict[str, float]:
     results = {}
 
+    # FRED 官方總經與信用指標
     try:
         payems = fetch_fred_series("PAYEMS")
         results["in-nfp"] = round(payems[-1][1] - payems[-2][1], 1)
@@ -56,10 +57,22 @@ def collect_indicators() -> dict[str, float]:
         print(f"[略過] CPI 抓取失敗: {e}")
 
     try:
+        be = fetch_fred_series("T10YIE")
+        results["in-be"] = round(be[-1][1], 2)
+    except Exception as e:
+        print(f"[略過] 10Y 損益平衡通膨率抓取失敗: {e}")
+
+    try:
         fed = fetch_fred_series("DFF")
         results["in-fed"] = round(fed[-1][1], 2)
     except Exception as e:
         print(f"[略過] Fed 利率抓取失敗: {e}")
+
+    try:
+        tips = fetch_fred_series("DFII10")
+        results["in-tips"] = round(tips[-1][1], 2)
+    except Exception as e:
+        print(f"[略過] 10Y 實質利率抓取失敗: {e}")
 
     try:
         curve = fetch_fred_series("T10Y2Y")
@@ -68,20 +81,29 @@ def collect_indicators() -> dict[str, float]:
         print(f"[略過] 10Y-2Y 利差抓取失敗: {e}")
 
     try:
+        debt = fetch_fred_series("GFDEGDQ188S")
+        results["in-debt"] = round(debt[-1][1], 0)
+    except Exception as e:
+        print(f"[略過] 聯邦債務/GDP 抓取失敗: {e}")
+
+    try:
         hy = fetch_fred_series("BAMLH0A0HYM2")
         results["in-hy"] = round(hy[-1][1], 2)
     except Exception as e:
         print(f"[略過] 高收益債利差抓取失敗: {e}")
 
+    # Yahoo Finance 即時市場報價
     yf_map = {
         "in-tnx": ("^TNX", 2),
         "in-vix": ("^VIX", 1),
         "in-dxy": ("DX-Y.NYB", 1),
         "in-twd": ("TWD=X", 2),
+        "in-gold": ("GC=F", 0),
     }
     for input_id, (ticker, digits) in yf_map.items():
         try:
-            results[input_id] = round(fetch_yf_latest(ticker), digits)
+            val = fetch_yf_latest(ticker)
+            results[input_id] = int(round(val)) if digits == 0 else round(val, digits)
         except Exception as e:
             print(f"[略過] {ticker} 抓取失敗: {e}")
 
@@ -114,7 +136,7 @@ def inject_into_html(html_path: str, data: dict[str, float]) -> None:
 
 
 if __name__ == "__main__":
-    print("開始抓取 FRED 與 Yahoo Finance 最新總經指標...")
+    print("開始抓取 FRED 與 Yahoo Finance 最新 14 項總經與跨市場指標...")
     latest_data = collect_indicators()
     if latest_data:
         inject_into_html(HTML_FILE, latest_data)

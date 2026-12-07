@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>宏觀週期、台股去槓桿與反身性實戰儀表板</title>
+  <title>全域宏觀週期、世界秩序與反身性實戰儀表板</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -20,8 +20,8 @@
       --text-muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", sans-serif; }
-    body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 4rem; }
-    .container { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.8rem; padding: 0 1rem; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 4rem; }
+    .container { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; padding: 0 1rem; }
 
     /* 頂部跑馬燈 */
     .tv-ticker-wrap { width: 100%; background: #0f172a; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
@@ -29,10 +29,10 @@
     header { text-align: center; padding: 2rem 1rem 0.4rem 1rem; }
     header h1 { font-size: 1.95rem; color: #fff; letter-spacing: 0.8px; margin-bottom: 0.5rem; }
     .quote-badge { display: inline-block; background: rgba(59, 130, 246, 0.15); border: 1px solid var(--primary); color: #93c5fd; padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.84rem; margin-bottom: 0.8rem; }
-    .header-desc { color: var(--text-muted); font-size: 0.92rem; max-width: 840px; margin: 0 auto; }
+    .header-desc { color: var(--text-muted); font-size: 0.93rem; max-width: 880px; margin: 0 auto; }
 
-    .section-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
-    .section-title { font-size: 1.18rem; color: var(--accent); margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.7rem; flex-wrap: wrap; gap: 0.5rem; }
+    .section-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+    .section-title { font-size: 1.22rem; color: var(--accent); margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.7rem; flex-wrap: wrap; gap: 0.5rem; }
 
     /* 索羅斯：均衡狀態切換橫幅 */
     .regime-bar {
@@ -41,7 +41,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      padding: 1.15rem 1.4rem;
+      padding: 1.2rem 1.4rem;
       border-radius: 10px;
       border: 1px solid var(--border);
       transition: all 0.3s ease;
@@ -51,9 +51,9 @@
       border-color: #10b981;
     }
     .regime-far {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(239, 68, 68, 0.15) 100%);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22) 0%, rgba(239, 68, 68, 0.16) 100%);
       border-color: #a855f7;
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.22);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.24);
     }
     .regime-pill {
       display: inline-block;
@@ -67,45 +67,91 @@
     .pill-far { background: rgba(168, 85, 247, 0.25); color: #d8b4fe; border: 1px solid #a855f7; }
 
     /* 總經判讀引擎主面板 */
-    .engine-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.2rem; }
-    @media (max-width: 860px) { .engine-grid { grid-template-columns: 1fr; } }
+    .engine-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.2rem; }
+    @media (max-width: 900px) { .engine-grid { grid-template-columns: 1fr; } }
 
-    .stage-banner { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--primary); border-radius: 10px; padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .stage-banner { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--primary); border-radius: 10px; padding: 1.4rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
     .stage-label { font-size: 0.82rem; color: #93c5fd; text-transform: uppercase; letter-spacing: 1px; }
     .stage-name { font-size: 1.5rem; font-weight: 800; color: #fbbf24; line-height: 1.3; }
-    .stage-forecast { background: rgba(15, 23, 42, 0.85); border-left: 3px solid var(--primary); padding: 0.85rem 1rem; border-radius: 6px; font-size: 0.87rem; color: #cbd5e1; }
+    .stage-forecast { background: rgba(15, 23, 42, 0.88); border-left: 3px solid var(--primary); padding: 0.95rem 1.05rem; border-radius: 6px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.65; }
 
     /* 四象限視覺化 */
     .quadrant-box { background: var(--card-inner); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .quadrant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
-    .q-cell { background: #0b0f19; border: 1px solid #1e293b; border-radius: 6px; padding: 0.72rem; font-size: 0.79rem; color: var(--text-muted); transition: all 0.3s; }
+    .quadrant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: 0.8rem; }
+    .q-cell { background: #0b0f19; border: 1px solid #1e293b; border-radius: 6px; padding: 0.75rem; font-size: 0.79rem; color: var(--text-muted); transition: all 0.3s; }
     .q-cell strong { display: block; font-size: 0.86rem; color: #cbd5e1; margin-bottom: 0.2rem; }
-    .q-cell.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.12); color: #f8fafc; box-shadow: 0 0 12px rgba(245, 158, 11, 0.2); }
+    .q-cell.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.14); color: #f8fafc; box-shadow: 0 0 12px rgba(245, 158, 11, 0.22); }
     .q-cell.active strong { color: #fbbf24; }
 
-    /* 四大維度分數與熱錢監控條 */
-    .meter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    /* 四大維度分數條 */
+    .meter-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
     .meter-card { background: var(--card-inner); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
     .meter-head { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 0.5rem; gap: 0.4rem; }
     .bar-bg { width: 100%; height: 8px; background: #0b0f19; border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease, background 0.4s ease; }
 
-    /* 熱錢反身性專屬卡片 */
-    .hotmoney-alert {
-      margin-top: 1rem;
-      padding: 0.9rem 1.1rem;
-      border-radius: 8px;
+    /* 多指標交叉組合診斷矩陣 (Synthesis Matrix) */
+    .combo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.1rem; margin-top: 1.3rem; }
+    .combo-card {
       background: #0f172a;
       border: 1px solid #233354;
-      border-left: 4px solid #3b82f6;
-      font-size: 0.85rem;
-      color: #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .combo-card.alert-red { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.06); }
+    .combo-card.alert-warn { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.06); }
+    .combo-card.alert-green { border-left-color: #10b981; background: rgba(16, 185, 129, 0.06); }
+    .combo-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.94rem; color: #f8fafc; }
+    .combo-body { font-size: 0.84rem; color: #cbd5e1; line-height: 1.6; }
+    .combo-action { font-size: 0.83rem; color: #fbbf24; background: rgba(15, 23, 42, 0.9); padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px dashed #334155; }
+
+    /* 指標分組標題 */
+    .group-header {
+      margin: 1.4rem 0 0.9rem 0;
+      padding: 0.6rem 1rem;
+      background: rgba(59, 130, 246, 0.1);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 6px 6px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.8rem;
+      gap: 0.5rem;
     }
+    .group-header h3 { font-size: 1.02rem; color: #93c5fd; }
+    .group-header span { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* 完整指標教學卡片（詳盡版，不濃縮） */
+    .ind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.1rem; }
+    .ind-card { background: var(--card-inner); border: 1px solid var(--border); border-radius: 9px; padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem; }
+    .ind-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .ind-title { font-size: 1rem; font-weight: 700; color: #f8fafc; }
+    .ind-source { font-size: 0.74rem; color: #64748b; }
+    .ind-badge { font-size: 0.75rem; font-weight: 700; padding: 0.22rem 0.6rem; border-radius: 4px; white-space: nowrap; }
+    .badge-hot { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid #f59e0b; }
+    .badge-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid #10b981; }
+    .badge-cold { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid #3b82f6; }
+
+    .ind-input-wrap { display: flex; align-items: center; gap: 0.5rem; background: #0b0f19; padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid #233354; }
+    .ind-input-wrap input { width: 100%; background: transparent; border: none; color: #fff; font-size: 1.15rem; font-weight: 700; font-family: monospace; }
+    .ind-input-wrap input:focus { outline: none; }
+    .ind-unit { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+
+    .ind-detail-list { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.81rem; color: #cbd5e1; border-top: 1px dashed #233354; padding-top: 0.7rem; line-height: 1.55; }
+    .ind-detail-list div strong { color: #93c5fd; }
+    .ind-detail-list .act-line strong { color: #fbbf24; }
+
+    /* 達利歐《變化中的世界秩序》18 項演進與 8 大力量對照卡 */
+    .order-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 0.8rem; }
+    .order-card { background: var(--card-inner); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .order-card h4 { font-size: 0.95rem; color: #fbbf24; border-bottom: 1px solid #233354; padding-bottom: 0.4rem; }
+    .order-card p { font-size: 0.81rem; color: #cbd5e1; line-height: 1.55; }
+    .order-select { width: 100%; background: #0b0f19; color: #f1f5f9; border: 1px solid #233354; border-radius: 6px; padding: 0.5rem; font-size: 0.83rem; margin-top: 0.2rem; }
 
     /* 台股去槓桿止跌燈號模組 */
     .delev-banner {
@@ -125,30 +171,14 @@
     .delev-banner.state-yellow { border-color: #f59e0b; background: rgba(245, 158, 11, 0.08); }
     .delev-banner.state-green { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
 
-    .soros-sub-alerts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1.2rem;
-    }
-    .soros-mini-box {
-      background: #0f172a;
-      border: 1px dashed #334155;
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-    }
-    .soros-mini-box strong { color: #d8b4fe; }
-
     .delev-score-box { display: flex; align-items: center; gap: 1rem; }
     .traffic-light { font-size: 2.1rem; line-height: 1; }
-    .delev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .delev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 1rem; }
     .delev-card {
       background: var(--card-inner);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 1rem;
+      padding: 1.05rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -159,56 +189,28 @@
     .delev-card.light-red { border-top-color: #ef4444; }
     .delev-card.light-yellow { border-top-color: #f59e0b; }
     .delev-card.light-green { border-top-color: #10b981; }
+    .delev-select { width: 100%; background: #0b0f19; color: #f1f5f9; border: 1px solid #233354; border-radius: 6px; padding: 0.55rem 0.6rem; font-size: 0.84rem; cursor: pointer; }
 
-    .delev-select {
-      width: 100%;
-      background: #0b0f19;
-      color: #f1f5f9;
-      border: 1px solid #233354;
-      border-radius: 6px;
-      padding: 0.55rem 0.6rem;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    .delev-select:focus { outline: none; border-color: var(--primary); }
-
-    /* 政府與總經指標教學卡片 */
-    .ind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 1rem; }
-    .ind-card { background: var(--card-inner); border: 1px solid var(--border); border-radius: 8px; padding: 1.05rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem; }
-    .ind-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.4rem; }
-    .ind-title { font-size: 0.93rem; font-weight: 700; color: #e2e8f0; }
-    .ind-source { font-size: 0.71rem; color: #64748b; }
-    .ind-badge { font-size: 0.73rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 4px; white-space: nowrap; }
-    .badge-hot { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; }
-    .badge-warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid #f59e0b; }
-    .badge-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid #10b981; }
-    .badge-cold { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid #3b82f6; }
-
-    .ind-input-wrap { display: flex; align-items: center; gap: 0.5rem; background: #0b0f19; padding: 0.42rem 0.68rem; border-radius: 6px; border: 1px solid #233354; }
-    .ind-input-wrap input { width: 100%; background: transparent; border: none; color: #fff; font-size: 1.08rem; font-weight: 700; font-family: monospace; }
-    .ind-input-wrap input:focus { outline: none; }
-    .ind-unit { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
-
-    .ind-guide { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; border-top: 1px dashed #233354; padding-top: 0.55rem; }
-    .ind-guide b { color: #cbd5e1; }
-
-    /* 小散戶再平衡試算器 + 索羅斯歷時實驗室 */
-    .bottom-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.4rem; }
+    /* 小散戶再平衡試算器 ＋ 索羅斯歷時實驗室 */
+    .bottom-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.4rem; }
     @media (max-width: 960px) { .bottom-grid { grid-template-columns: 1fr; } }
 
-    .calc-container { background: var(--card-inner); padding: 1.35rem; border-radius: 8px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 1.1rem; }
-    .input-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.9rem; }
+    .calc-container { background: var(--card-inner); padding: 1.4rem; border-radius: 8px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 1.1rem; }
+    .input-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.9rem; }
     .input-group { display: flex; flex-direction: column; gap: 0.35rem; }
     .input-group label { font-size: 0.82rem; color: #cbd5e1; font-weight: 500; }
     .input-group input, .input-group textarea { background: #0b0f19; border: 1px solid var(--border); color: #fff; padding: 0.6rem 0.75rem; border-radius: 6px; font-size: 0.98rem; font-family: inherit; }
     .input-group input { font-family: monospace; font-size: 1.08rem; }
-    .input-group textarea { resize: vertical; min-height: 62px; font-size: 0.86rem; line-height: 1.5; }
-    .input-group input:focus, .input-group textarea:focus { outline: none; border-color: var(--primary); }
+    .input-group textarea { resize: vertical; min-height: 64px; font-size: 0.85rem; line-height: 1.5; }
 
     .calc-results { background: #0b0f19; border: 1px dashed var(--border); border-radius: 8px; padding: 1.1rem; display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
     .res-box h5 { color: var(--text-muted); font-size: 0.78rem; margin-bottom: 0.2rem; }
     .res-box .res-val { font-size: 1.25rem; font-weight: bold; color: var(--accent); font-family: monospace; }
-    .res-box .res-sub { font-size: 0.79rem; color: #94a3b8; margin-top: 0.2rem; }
+    .res-box .res-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 0.2rem; }
+
+    .alloc-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; margin-top: 0.3rem; }
+    .alloc-table th, .alloc-table td { border-bottom: 1px solid #233354; padding: 0.5rem 0.4rem; text-align: left; }
+    .alloc-table th { color: #93c5fd; font-weight: 600; }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
     .btn-sync { background: var(--primary); color: #fff; border: none; padding: 0.5rem 0.95rem; border-radius: 6px; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
@@ -216,11 +218,9 @@
     .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid #ef4444; padding: 0.5rem 0.95rem; border-radius: 6px; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
     .btn-danger:hover { background: #ef4444; color: #fff; }
     .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid #334155; padding: 0.45rem 0.8rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
-    .btn-ghost:hover { border-color: #64748b; color: #fff; }
 
-    /* 假說日記清單 */
     .log-list {
-      max-height: 175px;
+      max-height: 185px;
       overflow-y: auto;
       background: #0b0f19;
       border: 1px solid #1e293b;
@@ -230,12 +230,7 @@
       flex-direction: column;
       gap: 0.6rem;
     }
-    .log-item {
-      border-left: 3px solid var(--primary);
-      padding-left: 0.65rem;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
+    .log-item { border-left: 3px solid var(--primary); padding-left: 0.65rem; font-size: 0.8rem; color: #cbd5e1; }
     .log-item.log-survival { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.08); padding: 0.45rem 0.65rem; border-radius: 0 4px 4px 0; }
     .log-meta { font-size: 0.72rem; color: #64748b; margin-bottom: 0.15rem; font-family: monospace; }
 
@@ -251,7 +246,8 @@
       { "proName": "CBOE:VIX", "title": "VIX 恐慌指數" },
       { "proName": "TVC:US10Y", "title": "美債10年殖利率" },
       { "proName": "TVC:DXY", "title": "美元指數 DXY" },
-      { "proName": "FX_IDC:USDTWD", "title": "美元/台幣" }
+      { "proName": "FX_IDC:USDTWD", "title": "美元/台幣" },
+      { "proName": "OANDA:XAUUSD", "title": "現貨黃金" }
     ],
     "showSymbolLogo": true,
     "isTransparent": true,
@@ -270,113 +266,461 @@
   </div>
 
   <header>
-    <div class="quote-badge">Dalio 經濟機器 × Marks 市場週期 × Soros 反身性煉金術</div>
-    <h1>宏觀週期、台股去槓桿與反身性實戰儀表板</h1>
-    <p class="header-desc">結合總經結構四象限、信用情緒鐘擺、索羅斯「遠離均衡／熱錢大循環／歷時實驗假說檢驗」，以及台股融資斷頭 5 燈號，專為小散戶打造的防禦與生存羅盤。</p>
+    <div class="quote-badge">Dalio 經濟機器與世界秩序 × Marks 市場週期 × Soros 反身性煉金術</div>
+    <h1>全域宏觀週期、世界秩序與反身性實戰儀表板</h1>
+    <p class="header-desc">完整收錄 14 項政府／跨市場量化指標與世界秩序結構因子。每個指標皆詳列「它告訴你什麼資訊」，並透過上方「多指標交叉組合診斷矩陣」即時翻譯成小散戶的具體操作指令。</p>
   </header>
 
   <div class="container">
 
-    <!-- 索羅斯整合 1：市場狀態開關（接近均衡 vs 遠離均衡） -->
+    <!-- 頂部狀態開關：索羅斯「接近均衡 vs 遠離均衡」 -->
     <div class="regime-bar regime-near" id="regimeBar">
       <div style="flex: 1; min-width: 280px;">
         <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.35rem; flex-wrap: wrap;">
           <span class="regime-pill pill-near" id="regimePill">⚖️ 接近均衡模式 (Near-Equilibrium)</span>
-          <span style="font-size: 0.82rem; color: var(--text-muted);" id="regimeTriggerReason">目前跨市場指標尚未觸發極端反身性閥值</span>
+          <span style="font-size: 0.82rem; color: var(--text-muted);" id="regimeTriggerReason">--</span>
         </div>
-        <div style="font-size: 0.87rem; color: #e2e8f0;" id="regimeDesc">
-          認知與現實的背離處於常態範圍。請直接依循下方「達利歐四象限」與「馬克斯溫度計」執行紀律再平衡。
-        </div>
+        <div style="font-size: 0.88rem; color: #e2e8f0;" id="regimeDesc">--</div>
       </div>
-      <div style="text-align: right; min-width: 170px;">
-        <div style="font-size: 0.75rem; color: var(--text-muted);">反身性觸發條件 (任一項)</div>
-        <div style="font-size: 0.78rem; color: #cbd5e1; font-family: monospace;">VIX≥28 | 10Y≥5.0% | HY≥5.5%<br>台股維持率≤135% | 熱錢三殺</div>
+      <div style="text-align: right; min-width: 210px;">
+        <div style="font-size: 0.75rem; color: var(--text-muted);">反身性極端狀態觸發閥值</div>
+        <div style="font-size: 0.78rem; color: #cbd5e1; font-family: monospace;">VIX≥28 | 10Y≥5.0% | 實質利率≥2.5%<br>HY利差≥5.5% | 台股維持率≤135%</div>
       </div>
     </div>
 
-    <!-- 模組 1：總經週期判讀引擎 + 熱錢反身性監控 -->
+    <!-- 模組 1：總經週期判讀引擎 ＆ 多指標交叉組合診斷矩陣 -->
     <section class="section-card">
       <div class="section-title">
-        <span>🧭 總經週期即時診斷、四象限落點與熱錢反身性</span>
-        <span style="font-size: 0.8rem; color: #34d399;">基準數據：Python 自動同步（2026-12-07 07:02）</span>
+        <span>🧭 總經週期即時診斷 ＆ 多指標交叉組合影響分析</span>
+        <span style="font-size: 0.8rem; color: #34d399;">基準數據：最新官方與市場統計（修改下方任一指標即自動重算組合結論）</span>
       </div>
 
       <div class="engine-grid">
         <div class="stage-banner">
           <div>
-            <div class="stage-label">當前週期判定 (Cycle Stage)</div>
-            <div class="stage-name" id="stageTitle">晚週期：通膨黏著與高利率拉鋸期</div>
+            <div class="stage-label">當前週期總體定位 (Cycle &amp; Order Stage)</div>
+            <div class="stage-name" id="stageTitle">--</div>
           </div>
           <div class="stage-forecast" id="stageForecast"></div>
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem;">
-            <div style="font-size: 0.88rem; color: #e2e8f0;">
-              綜合建議防禦持股上限：<strong id="recEquityPct" style="color: #fbbf24; font-size: 1.25rem; font-family: monospace;">50%</strong>
+            <div style="font-size: 0.9rem; color: #e2e8f0;">
+              多模型綜合建議持股上限：<strong id="recEquityPct" style="color: #fbbf24; font-size: 1.3rem; font-family: monospace;">50%</strong>
             </div>
-            <button class="btn-sync" onclick="applyRecommendedPct()">一鍵套用至下方散戶試算器 ↓</button>
+            <button class="btn-sync" onclick="applyRecommendedPct()">一鍵套用至下方散戶資金配置 ↓</button>
           </div>
         </div>
 
         <div class="quadrant-box">
-          <div style="font-size: 0.9rem; font-weight: 700; color: #93c5fd;">📐 達利歐「成長 × 通膨」四象限落點</div>
+          <div style="font-size: 0.92rem; font-weight: 700; color: #93c5fd;">📐 達利歐「成長 × 通膨預期」四象限落點</div>
           <div class="quadrant-grid">
             <div class="q-cell" id="q-goldilocks">
               <strong>象限 1：金髮女孩 (成長↑ 通膨↓)</strong>
-              股票、科技成長股、公司債大漲。最佳進攻期。
+              經濟擴張且通膨受控。股票、科技成長股、公司債表現最佳，適合順勢進攻。
             </div>
             <div class="q-cell" id="q-reflation">
-              <strong>象限 2：過熱/再通膨 (成長↑ 通膨↑)</strong>
-              商品、抗通膨資產、短債與現金勝出；高估值股承壓。
+              <strong>象限 2：過熱 / 再通膨 (成長↑ 通膨↑)</strong>
+              就業強但通膨黏著、利率高壓。抗通膨資產、黃金、短息現金勝出；高本益比股承壓。
             </div>
             <div class="q-cell" id="q-deflation">
               <strong>象限 3：通縮衰退 (成長↓ 通膨↓)</strong>
-              長天期美債、現金為王；股市大幅修正。
+              需求萎縮、央行具備降息救市空間。長天期公債、高評級債與現金為王；股市大幅修正。
             </div>
             <div class="q-cell" id="q-stagflation">
               <strong>象限 4：停滯性通膨 (成長↓ 通膨↑)</strong>
-              股債雙殺最險惡環境；現金、黃金與防禦股避險。
+              最險惡環境：經濟轉弱但通膨迫使利率居高不下，股債雙殺。黃金、大宗商品與短息現金避險。
             </div>
           </div>
         </div>
       </div>
 
+      <!-- 四大維度分數條 -->
       <div class="meter-row">
         <div class="meter-card">
           <div class="meter-head">
-            <span style="color: #cbd5e1;">經濟成長動能 (NFP / 失業率)</span>
+            <span style="color: #cbd5e1;">1. 實體成長動能 (NFP / 失業率)</span>
             <strong id="scoreGrowthText">--</strong>
           </div>
           <div class="bar-bg"><div class="bar-fill" id="barGrowth"></div></div>
         </div>
         <div class="meter-card">
           <div class="meter-head">
-            <span style="color: #cbd5e1;">通膨與高利率壓力 (CPI / 10Y)</span>
+            <span style="color: #cbd5e1;">2. 通膨與折現高壓 (CPI / 10Y / TIPS)</span>
             <strong id="scoreInflationText">--</strong>
           </div>
           <div class="bar-bg"><div class="bar-fill" id="barInflation"></div></div>
         </div>
         <div class="meter-card">
           <div class="meter-head">
-            <span style="color: #cbd5e1;">馬克斯情緒鐘擺 (信用利差 / VIX)</span>
+            <span style="color: #cbd5e1;">3. 債務與貨幣信用壓力 (Debt/GDP / 黃金)</span>
+            <strong id="scoreDebtText">--</strong>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="barDebt"></div></div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-head">
+            <span style="color: #cbd5e1;">4. 馬克斯情緒鐘擺 (HY利差 / VIX)</span>
             <strong id="scoreSentimentText">--</strong>
           </div>
           <div class="bar-bg"><div class="bar-fill" id="barSentiment"></div></div>
         </div>
       </div>
 
-      <!-- 索羅斯整合 3：美元大循環與熱錢反身性監控 -->
-      <div class="hotmoney-alert" id="hotMoneyBox">
-        <div>
-          <strong style="color: #93c5fd;">🌊 索羅斯「美元大循環與熱錢反身性」監測：</strong>
-          <span id="hotMoneyText">--</span>
+      <!-- 核心升級：多指標交叉組合診斷矩陣 -->
+      <div style="margin-top: 1.4rem;">
+        <h3 style="font-size: 1.02rem; color: #93c5fd; margin-bottom: 0.4rem;">🔗 多指標交叉組合診斷：當這些指標「同時出現」代表什麼？該怎麼操作？</h3>
+        <p style="font-size: 0.82rem; color: var(--text-muted);">單看一個指標容易誤判，以下 4 組交叉規則自動把不同指標的「合力方向」翻譯為具體操作行動：</p>
+        <div class="combo-grid" id="comboMatrix">
+          <!-- 由 JS 動態生成 4 張組合診斷卡 -->
         </div>
-        <span class="ind-badge badge-warn" id="hotMoneyBadge">熱錢警戒</span>
       </div>
     </section>
 
-    <!-- 模組 2：台股去槓桿與止跌訊號雷達（整合索羅斯抵押品壓縮與管制者干預） -->
+    <!-- 模組 2：完整 14 項政府與跨市場量化指標（含詳盡資訊解讀與操作指引） -->
     <section class="section-card">
       <div class="section-title">
-        <span>🚦 台股去槓桿與止跌訊號雷達（籌碼清洗 × 反身性清算監控）</span>
+        <span>📚 完整 14 項政府與跨市場指標：單項資訊解讀 ＆ 互動模擬</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">不濃縮保留完整脈絡，直接修改數字可模擬未來情境</span>
+      </div>
+
+      <!-- 第一群組：實體經濟與通膨預期 -->
+      <div class="group-header">
+        <h3>第一組：實體經濟與通膨預期（達利歐「成長 × 通膨」四象限引擎）</h3>
+        <span>決定大環境處於擴張、過熱、衰退還是停滯性通膨</span>
+      </div>
+      <div class="ind-grid">
+        <!-- 1. 非農就業 NFP -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">1. 非農就業人數變動 (NFP)</div><div class="ind-source">美國勞工統計局 BLS ‧ 每月第一個週五</div></div>
+              <span class="ind-badge badge-ok" id="badge-nfp">就業強韌</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-nfp" value="165" step="10" oninput="updateAllEngines()">
+              <span class="ind-unit">千人 (K)</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>衡量美國企業每個月實際新增或減少多少工作崗位，是實體消費力與經濟引擎最直接的溫度計。</div>
+            <div><strong>關鍵門檻判讀：</strong><b>&gt; 150K</b> 代表經濟強勁但可能帶動薪資通膨；<b>60K～150K</b> 為溫和降溫的理想區；若連續跌破 <b>50K 或轉負</b>，代表企業停止擴張並進入衰退警鐘。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>若 NFP 強勁但通膨也高（&gt;3%），好消息反而會變成「聯準會無法降息」的壞消息，高估值科技股易震盪。</div>
+          </div>
+        </div>
+
+        <!-- 2. 失業率 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">2. 美國失業率 (Unemployment Rate)</div><div class="ind-source">美國勞工統計局 BLS ‧ 與非農同日公布</div></div>
+              <span class="ind-badge badge-ok" id="badge-unemp">低檔健康</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-unemp" value="4.1" step="0.1" oninput="updateAllEngines()">
+              <span class="ind-unit">%</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>反映勞動市場閒置程度與家庭違約風險。失業率具有「一旦開始惡化就會自我加速」的非線性特徵。</div>
+            <div><strong>關鍵門檻判讀：</strong><b>&lt; 4.3%</b> 代表勞動市場緊俏、消費底盤穩固；一旦從近 12 個月低點快速跳升超過 <b>0.5%（薩姆規則）</b>或突破 <b>4.8%</b>，即確認經濟衰退啟動。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>失業率還在 4.2% 以下時，大盤回檔多屬估值修正；若失業率急升破 4.7%，必須防範企業獲利下修的長波下跌。</div>
+          </div>
+        </div>
+
+        <!-- 3. 美國 CPI 年增率 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">3. 消費者物價指數年增率 (CPI YoY)</div><div class="ind-source">美國勞工統計局 BLS ‧ 每月中旬公布</div></div>
+              <span class="ind-badge badge-hot" id="badge-cpi">通膨黏著</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-cpi" value="3.7" step="0.1" oninput="updateAllEngines()">
+              <span class="ind-unit">%</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>反映民生與終端商品服務的實際物價漲幅，直接決定聯準會是「印鈔放水」還是「緊縮抽水」。</div>
+            <div><strong>關鍵門檻判讀：</strong>聯準會長期目標為 <b>2.0%</b>。若卡在 <b>3.0% 以上</b>，代表通膨黏著度高，央行無法放心降息；跌破 <b>1.5%</b> 則轉為通縮風險。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>CPI 高於 3% 時，資金水位偏緊，切忌去買「沒有獲利、純靠本夢比」的股票，資金應集中在高現金流龍頭與短息資產。</div>
+          </div>
+        </div>
+
+        <!-- 4. 10Y 損益平衡通膨率 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">4. 10 年期損益平衡通膨率 (T10YIE)</div><div class="ind-source">FRED 債市交易定價 ‧ 每日即時變動</div></div>
+              <span class="ind-badge badge-warn" id="badge-be">預期偏高</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-be" value="2.45" step="0.05" oninput="updateAllEngines()">
+              <span class="ind-unit">%</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>這是債券市場用真金白銀交易出來的「未來 10 年平均通膨預期」，比每月中旬才公布的 CPI 領先得多。</div>
+            <div><strong>關鍵門檻判讀：</strong><b>2.0%～2.3%</b> 為市場對通膨受控的信任區；一旦突破 <b>2.5%～2.8%</b> 且持續走升，代表機構正在押注未來通膨再起。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>當 T10YIE 往上衝破 2.5%，代表長天期公債的購買力正在被通膨預期侵蝕，此時不宜重押 20 年期長債 ETF，應轉向抗通膨資產或黃金。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二群組：利率、折現率與債務週期 -->
+      <div class="group-header">
+        <h3>第二組：利率、實質折現率與債務週期（達利歐《大債危機》＆《世界秩序》核心）</h3>
+        <span>衡量資金成本、資產估值天花板，以及政府債務是否逼近貨幣化臨界點</span>
+      </div>
+      <div class="ind-grid">
+        <!-- 5. 聯準會基準利率 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">5. 聯準會基準利率 (Fed Funds Rate)</div><div class="ind-source">FOMC 利率決策會議 ‧ 每年 8 次</div></div>
+              <span class="ind-badge badge-warn" id="badge-fed">限制性高檔</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-fed" value="3.88" step="0.25" oninput="updateAllEngines()">
+              <span class="ind-unit">%</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>全球短期資金的總水龍頭，決定銀行體系拆借成本與貨幣市場基金、短債的無風險息收水準。</div>
+            <div><strong>關鍵門檻判讀：</strong>需與 CPI 相減看「政策實質利率」：當基準利率高於通膨，代表貨幣處於緊縮狀態，會逐步冷卻經濟與投機槓桿。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>基準利率維持在 3.5%～4% 以上時，持有現金或短債 ETF 就能穩拿約 4% 利息，這大幅提高了股票投資的「機會成本門檻」。</div>
+          </div>
+        </div>
+
+        <!-- 6. 美債 10 年期殖利率 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">6. 美債 10 年期名目殖利率 (10Y Yield)</div><div class="ind-source">全球資產定價之錨 ‧ 每日市場交易</div></div>
+              <span class="ind-badge badge-hot" id="badge-tnx">估值高壓</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-tnx" value="5.02" step="0.05" oninput="updateAllEngines()">
+              <span class="ind-unit">%</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>所有股票、房地產與企業債券計算未來現金流折現（DCF）的分母。它越高，未來獲利折算回今天的價值就越低。</div>
+            <div><strong>關鍵門檻判讀：</strong><b>3.8%～4.3%</b> 為股市較舒適的區間；一旦站上 <b>4.5%～5.0% 以上</b>，無風險公債報酬率極具吸引力，會直接抽走高本益比成長股的資金。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>當 10Y 殖利率在 5% 附近徘徊時，市場會對高估值股票非常嚴苛，任何財報不如預期都會引發劇烈殺估值。</div>
+          </div>
+        </div>
+
+        <!-- 7. 10Y 實質殖利率 TIPS -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">7. 10 年期實質殖利率 (10Y TIPS Yield)</div><div class="ind-source">FRED (DFII10) ‧ 扣除通膨後的真實利率</div></div>
+              <span class="ind-badge badge-hot" id="badge-tips">高實質利率</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-tips" value="2.57" step="0.05" oninput="updateAllEngines()">
+              <span class="ind-unit">%</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>剔除通膨水分後，投資人買美國公債能賺到的「真實購買力報酬」，是達利歐判斷金融條件鬆緊與黃金走勢的最核心變數。</div>
+            <div><strong>關鍵門檻判讀：</strong><b>0%～1.5%</b> 為寬鬆刺激區；飆破 <b>2.0%～2.5%</b> 代表真實借貸成本極高，企業投資與民間消費會承受明顯緊縮壓力。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>實質利率見頂回落的那一刻，往往是黃金與大型科技股最強勁的波段起漲點；在它還在 2.5% 高檔爬升時，嚴禁開槓桿追高。</div>
+          </div>
+        </div>
+
+        <!-- 8. 殖利率曲線利差 10Y-2Y -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">8. 殖利率曲線利差 (10Y - 2Y Spread)</div><div class="ind-source">FRED (T10Y2Y) ‧ 債市週期領先指標</div></div>
+              <span class="ind-badge badge-warn" id="badge-curve">正斜率警戒</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-curve" value="0.35" step="0.05" oninput="updateAllEngines()">
+              <span class="ind-unit">%</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>反映銀行「借短放長」的獲利空間與債市對未來景氣的預判。</div>
+            <div><strong>關鍵門檻判讀：</strong><b>負值（倒掛）</b>代表短端緊縮過頭；而歷史經驗顯示，真正的經濟衰退往往不是在倒掛時發生，而是在<b>「倒掛結束、利差重新轉正陡峭化」</b>後的 6～12 個月內。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>利差轉正後若伴隨「長端利率往上衝（熊陡）」而非「短端降息往下掉（牛陡）」，代表市場正在定價赤字與通膨風險，對股市最不利。</div>
+          </div>
+        </div>
+
+        <!-- 9. 美國聯邦債務佔 GDP 比率 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">9. 聯邦總債務 / GDP 比率 (Debt/GDP)</div><div class="ind-source">美國財政部 / FRED ‧ 世界秩序長債務指標</div></div>
+              <span class="ind-badge badge-hot" id="badge-debt">長週期頂峰債務</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-debt" value="124" step="1" oninput="updateAllEngines()">
+              <span class="ind-unit">%</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>達利歐《變化中的世界秩序》大週期第 13 步的核心指標——衡量國家債務相對於經濟產出的承受極限。</div>
+            <div><strong>關鍵門檻判讀：</strong>低於 <b>80%</b> 財政空間充裕；一旦突破 <b>120%</b> 且高利率持續，政府利息支出會急劇排擠預算，最終迫使央行在「債務違約」與「印鈔貨幣化（第 14 步）」之間選擇後者。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>當 Debt/GDP 超過 120%，長天期法幣債券不再是絕對安全的避風港，投資組合必須配置 10%～15% 的黃金等「非主權信用資產」對沖貨幣稀釋。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第三群組：信用週期、市場心理與反身性匯率流向 -->
+      <div class="group-header">
+        <h3>第三組：信用窗口、情緒鐘擺與儲備貨幣／熱錢流向（馬克斯 × 索羅斯 × 世界秩序）</h3>
+        <span>捕捉市場貪婪與恐慌的極端位置、全球熱錢抽離方向，以及貨幣信用避險需求</span>
+      </div>
+      <div class="ind-grid">
+        <!-- 10. 高收益債信用利差 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">10. 高收益債信用利差 (HY OAS)</div><div class="ind-source">FRED (BAMLH0A0HYM2) ‧ 馬克斯最核心指標</div></div>
+              <span class="ind-badge badge-hot" id="badge-hy">利差過窄/貪婪</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-hy" value="3.20" step="0.1" oninput="updateAllEngines()">
+              <span class="ind-unit">%</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>體質較差（垃圾級）企業借錢要比美國公債多付多少利息，直接反映金融市場的「信用窗口」是敞開還是緊閉。</div>
+            <div><strong>關鍵門檻判讀：</strong><b>&lt; 3.5%</b> 代表市場極度樂觀、投資人幾乎不要求違約風險補償（防備心最低）；<b>&gt; 5.5%～6.0%</b> 代表信用緊縮與恐慌拋售。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>利差在 3.2% 低檔時，安全邊際極薄，宜偏防守、逢高減碼；當未來某天利差飆破 5.5% 引發市場恐慌時，反而是小散戶動用現金分批撿便宜的黃金買點。</div>
+          </div>
+        </div>
+
+        <!-- 11. VIX 恐慌指數 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">11. VIX 恐慌指數 (CBOE Volatility)</div><div class="ind-source">選擇權市場隱含波動率 ‧ 每日即時</div></div>
+              <span class="ind-badge badge-warn" id="badge-vix">過度平靜</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-vix" value="15.8" step="0.5" oninput="updateAllEngines()">
+              <span class="ind-unit">點</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>衡量機構大戶願意花多少錢買保險（賣權）來防範未來 30 天美股暴跌，是馬克斯情緒鐘擺最直觀的體現。</div>
+            <div><strong>關鍵門檻判讀：</strong><b>&lt; 16</b> 代表市場一片歌舞昇平、沒人買保險（最容易出現突發黑天鵝回檔）；<b>≥ 28～30</b> 代表恐慌蔓延，進入索羅斯「遠離均衡」的高波動期。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>VIX 低於 16 時絕對不要追高或開融資；VIX 飆破 30 後開始回落時，才是分批承接優質龍頭的左側轉右側訊號。</div>
+          </div>
+        </div>
+
+        <!-- 12. DXY 美元指數 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">12. DXY 美元指數 (儲備貨幣強弱)</div><div class="ind-source">ICE 美元對六大主要貨幣匯率 ‧ 每日即時</div></div>
+              <span class="ind-badge badge-warn" id="badge-dxy">偏強吸金</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-dxy" value="105.8" step="0.2" oninput="updateAllEngines()">
+              <span class="ind-unit">點</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>反映全球儲備貨幣美元的資金吸力。索羅斯指出，匯率趨勢具有強烈的自我強化特性，強美元會抽乾新興市場流動性。</div>
+            <div><strong>關鍵門檻判讀：</strong><b>≥ 105～106</b> 代表美元強勢吸金，非美貨幣與原物料承壓；跌破 <b>101～102</b> 代表美元走弱，資金願意流出美國尋找高成長機會。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>美元強勢期間，亞股與台股容易出現「賺了指數賠了匯差」的外資調節賣壓；美元見頂轉弱時，台股與新興市場才會迎來主升段。</div>
+          </div>
+        </div>
+
+        <!-- 13. 美元 / 新台幣匯率 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">13. 美元 / 新台幣匯率 (USD/TWD)</div><div class="ind-source">台北外匯市場 ‧ 外資進出最直接鐵證</div></div>
+              <span class="ind-badge badge-hot" id="badge-twd">外資偏匯出</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-twd" value="32.65" step="0.05" oninput="updateAllEngines()">
+              <span class="ind-unit">TWD</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>台股是高度依賴外資的淺碟市場，外資在台股賣超後若把錢匯出台灣，就會直接推升美元/台幣匯率（台幣貶值）。</div>
+            <div><strong>關鍵門檻判讀：</strong><b>&lt; 31.8</b> 代表外資資金匯入、台股資金充沛；<b>&gt; 32.5</b> 代表外資持續提款匯出，大盤上檔壓力沉重。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>只要台幣還在破底急貶，台股的紅 K 反彈往往只是技術性反抽；必須看到台幣止貶橫盤甚至轉升，外資買盤才會真正歸隊。</div>
+          </div>
+        </div>
+
+        <!-- 14. 現貨黃金價格 -->
+        <div class="ind-card">
+          <div>
+            <div class="ind-header">
+              <div><div class="ind-title">14. 現貨黃金價格 (Gold XAU/USD)</div><div class="ind-source">非主權信用終極儲備 ‧ 世界秩序對沖指標</div></div>
+              <span class="ind-badge badge-warn" id="badge-gold">避險與信用對沖</span>
+            </div>
+            <div class="ind-input-wrap" style="margin-top:0.6rem;">
+              <input type="number" id="in-gold" value="2720" step="20" oninput="updateAllEngines()">
+              <span class="ind-unit">美元/盎司</span>
+            </div>
+          </div>
+          <div class="ind-detail-list">
+            <div><strong>指標帶來什麼資訊：</strong>達利歐在《變化中的世界秩序》中強調，黃金是唯一不依賴任何政府信用的「硬通貨」。當黃金無視高實質利率依然大漲時，代表各國央行與大資金正在對沖「債務貨幣化」與「地緣政治分裂」。</div>
+            <div><strong>關鍵門檻判讀：</strong>正常情況下黃金與實質利率呈反向；若出現<b>「實質利率高檔 ＋ 黃金同步創高」</b>，代表市場對法幣長期購買力與國際秩序的擔憂正在升溫。</div>
+            <div class="act-line"><strong>對操作的意義：</strong>在債務高企與大國博弈的時代，黃金不該被當成短線投機品，而應作為小散戶投資組合中 10%～15% 的「壓艙石保險」。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模組 3：達利歐《變化中的世界秩序》三大秩序與大週期結構定位 -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🌍 《變化中的世界秩序》大週期結構檢核（慢變數定錨：決定你的長期底線）</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">書中第 1～3 章：三大週期與 18 項演進標記</span>
+      </div>
+      <div class="order-grid">
+        <div class="order-card">
+          <h4>1. 債務與印鈔週期階段（第 13～14 步）</h4>
+          <p>書中指出：當主導國債務累積過高（第 13 步），最終會被迫印鈔貨幣化赤字（第 14 步），稀釋現金與低息債券購買力。</p>
+          <select class="order-select" id="ord-debt" onchange="updateAllEngines()">
+            <option value="rise">興起期：低債務、高儲蓄、生產力強勁</option>
+            <option value="top">頂峰期：高消費、雙赤字浮現、資產泡沫</option>
+            <option value="decline" selected>晚週期轉折：巨額債務＋高利息＋貨幣化壓力</option>
+          </select>
+        </div>
+
+        <div class="order-card">
+          <h4>2. 內部秩序與貧富／政治極化（第 12, 15 步）</h4>
+          <p>書中第 5 章：財富與價值觀落差擴大時，左右派衝突加劇、民粹財政擴張增加，政策轉向劇烈，市場波動放大。</p>
+          <select class="order-select" id="ord-internal" onchange="updateAllEngines()">
+            <option value="rise">秩序和諧：階級合作、制度穩定、改革順暢</option>
+            <option value="top">分歧浮現：貧富差距擴大，但成長仍掩蓋矛盾</option>
+            <option value="decline" selected>高度極化：貧富與價值觀撕裂、財政赤字難收斂</option>
+          </select>
+        </div>
+
+        <div class="order-card">
+          <h4>3. 外部秩序與大國競爭（第 11, 16 步）</h4>
+          <p>書中第 6 章：當新興競爭國在科技、製造與貿易上逼近主導國，關稅壁壘、供應鏈重組與地緣摩擦將推升結構性通膨。</p>
+          <select class="order-select" id="ord-external" onchange="updateAllEngines()">
+            <option value="rise">單極和平：全球化順風、低關稅、低通膨紅利</option>
+            <option value="top">競爭加劇：新興力量崛起，貿易與科技摩擦升溫</option>
+            <option value="decline" selected>秩序重組：關稅壁壘、供應鏈去風險、地緣衝突高發</option>
+          </select>
+        </div>
+
+        <div class="order-card">
+          <h4>4. 儲備貨幣慣性與分散原則（第 3 章）</h4>
+          <p>書中核心警示：「債務吃掉股權」，且歷史上沒有任何單一帝國或單一貨幣永垂不朽。在轉折期不可把全部身家押在單一貨幣或單一市場。</p>
+          <div style="font-size: 0.8rem; color: #fbbf24; background: #0b0f19; padding: 0.6rem; border-radius: 6px; margin-top: auto;">
+            <b>結構性結論：</b>當前三大結構週期皆處於「晚週期轉折」，小散戶應以<b>「跨資產分散（股＋短息＋黃金）」</b>取代單一歐印。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模組 4：台股去槓桿與止跌訊號雷達 -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>🚦 台股去槓桿與止跌訊號雷達（籌碼清洗 × 索羅斯清算壓縮與管制者干預）</span>
         <span style="font-size: 0.8rem; color: var(--text-muted);">達 3 顆綠燈以上，才視為斷頭賣壓接近尾聲</span>
       </div>
 
@@ -384,7 +728,7 @@
         <div class="delev-score-box">
           <div class="traffic-light" id="delevIcon">🔴</div>
           <div>
-            <div style="font-size: 1.15rem; font-weight: 800; color: #fff;" id="delevVerdict">去槓桿尚未結束（嚴禁接刀）</div>
+            <div style="font-size: 1.15rem; font-weight: 800; color: #fff;" id="delevVerdict">--</div>
             <div style="font-size: 0.84rem; color: #cbd5e1; margin-top: 0.2rem;" id="delevAdvice">--</div>
           </div>
         </div>
@@ -394,193 +738,62 @@
         </div>
       </div>
 
-      <!-- 索羅斯整合 2：抵押品清算壓縮度 + 管制者干預效應警示 -->
-      <div class="soros-sub-alerts">
-        <div class="soros-mini-box" id="collateralBox">
-          <strong>⛓️ 抵押品清算壓縮度：</strong><span id="collateralText">--</span>
-        </div>
-        <div class="soros-mini-box" id="regulatorBox">
-          <strong>🏛️ 管制者干預效應：</strong><span id="regulatorText">--</span>
-        </div>
-      </div>
-
       <div class="delev-grid">
         <div class="delev-card" id="dcard-1">
-          <div class="ind-header">
-            <div class="ind-title">1. 大盤融資維持率</div>
-            <span class="ind-badge badge-warn" id="dbadge-1">警戒區</span>
-          </div>
-          <div class="ind-input-wrap">
-            <input type="number" id="tw-maint" value="138" step="1" oninput="updateAllEngines()">
-            <span class="ind-unit">%</span>
-          </div>
-          <div class="ind-guide"><b>判讀：</b>殺破 <b>135%</b> 引爆斷頭潮才算見血清洗（綠燈）；<b>136%～148%</b> 屬追繳警戒（黃燈）。</div>
+          <div class="ind-header"><div class="ind-title">1. 大盤融資維持率</div><span class="ind-badge badge-warn" id="dbadge-1">警戒區</span></div>
+          <div class="ind-input-wrap"><input type="number" id="tw-maint" value="138" step="1" oninput="updateAllEngines()"><span class="ind-unit">%</span></div>
+          <div class="ind-detail-list"><div><b>資訊與意義：</b>殺破 <b>135%</b> 引爆券商強制斷頭才算見血清洗（綠燈）；卡在 <b>136%～148%</b> 代表還在撐盤警戒，隨時有連鎖追繳風險。</div></div>
         </div>
 
         <div class="delev-card" id="dcard-2">
-          <div class="ind-header">
-            <div class="ind-title">2. 融資累計減幅</div>
-            <span class="ind-badge badge-hot" id="dbadge-2">尚未洗淨</span>
-          </div>
-          <div class="ind-input-wrap">
-            <input type="number" id="tw-margin-drop" value="14" step="1" oninput="updateAllEngines()">
-            <span class="ind-unit">% (對比大盤-27%)</span>
-          </div>
-          <div class="ind-guide"><b>判讀：</b>融資減肥須 <b>≥ 25%</b>（追上大盤跌幅）才算浮額洗淨（綠燈）；低於 15% 代表散戶還在凹單（紅燈）。</div>
+          <div class="ind-header"><div class="ind-title">2. 融資累計減幅</div><span class="ind-badge badge-hot" id="dbadge-2">尚未洗淨</span></div>
+          <div class="ind-input-wrap"><input type="number" id="tw-margin-drop" value="14" step="1" oninput="updateAllEngines()"><span class="ind-unit">% (對比大盤跌幅)</span></div>
+          <div class="ind-detail-list"><div><b>資訊與意義：</b>融資減肥幅度須 <b>≥ 25%</b>（追上大盤跌幅）才算散戶凹單浮額洗淨（綠燈）；低於 15% 代表籌碼仍極度凌亂。</div></div>
         </div>
 
         <div class="delev-card" id="dcard-3">
-          <div class="ind-header">
-            <div class="ind-title">3. 量價止跌結構</div>
-            <span class="ind-badge badge-warn" id="dbadge-3">觀察中</span>
-          </div>
+          <div class="ind-header"><div class="ind-title">3. 量價止跌結構</div><span class="ind-badge badge-warn" id="dbadge-3">觀察中</span></div>
           <select class="delev-select" id="tw-vol" onchange="updateAllEngines()">
             <option value="red">無量陰跌 / 尾盤收最低點</option>
             <option value="yellow" selected>已見爆量長下影線，待量縮</option>
             <option value="green">爆量後「量縮不破前低」</option>
           </select>
-          <div class="ind-guide"><b>判讀：</b>底部需走完兩步：先爆量換手，後續 3~5 天量縮至均量一半且<b>不破低點</b>才是真止跌。</div>
+          <div class="ind-detail-list"><div><b>資訊與意義：</b>真底部需走完兩步：先爆量換手收下影線，後續 3~5 天量縮至均量一半且<b>不破低點</b>。</div></div>
         </div>
 
         <div class="delev-card" id="dcard-4">
-          <div class="ind-header">
-            <div class="ind-title">4. 政策底 vs 第二隻腳</div>
-            <span class="ind-badge badge-hot" id="dbadge-4">政策底階段</span>
-          </div>
+          <div class="ind-header"><div class="ind-title">4. 管制者干預 vs 第二隻腳</div><span class="ind-badge badge-hot" id="dbadge-4">政策底階段</span></div>
           <select class="delev-select" id="tw-leg" onchange="updateAllEngines()">
             <option value="red" selected>剛祭出禁空令 / 放寬維持率反彈</option>
             <option value="yellow">正在回測前低，跌停家數減少</option>
             <option value="green">回測不破前低，第二隻腳確立</option>
           </select>
-          <div class="ind-guide"><b>判讀：</b>禁空令多對應「政策底」，反彈後易回測打出「市場底（第二隻腳）」，不破前低才是右側買點。</div>
+          <div class="ind-detail-list"><div><b>資訊與意義：</b>索羅斯指出管制者干預常創造「政策底緩衝」，反彈後極易回測打出「市場底（第二隻腳）」，不破前低才是右側買點。</div></div>
         </div>
 
         <div class="delev-card" id="dcard-5">
-          <div class="ind-header">
-            <div class="ind-title">5. 台幣匯率與外資</div>
-            <span class="ind-badge badge-hot" id="dbadge-5">外資提款中</span>
-          </div>
+          <div class="ind-header"><div class="ind-title">5. 外資現期貨與匯率</div><span class="ind-badge badge-hot" id="dbadge-5">外資提款中</span></div>
           <select class="delev-select" id="tw-fx" onchange="updateAllEngines()">
             <option value="red" selected>台幣持續急貶、外資大賣超</option>
             <option value="yellow">台幣止貶橫盤、賣壓鈍化</option>
             <option value="green">台幣轉升、外資空單回補</option>
           </select>
-          <div class="ind-guide"><b>判讀：</b>匯率停止急貶並開始橫盤轉升，搭配外資期貨淨空單縮減，代表外部提款潮告一段落。</div>
+          <div class="ind-detail-list"><div><b>資訊與意義：</b>台幣止貶回穩並搭配外資期貨淨空單縮減，確認外部系統性提款潮結束。</div></div>
         </div>
       </div>
     </section>
 
-    <!-- 模組 3：10 大跨市場與政府總經指標教學 + 互動模擬 -->
+    <!-- 模組 5：小散戶實戰執行（全天候 2.0 資產配置 ＋ 索羅斯歷時實驗假說檢驗） -->
     <section class="section-card">
       <div class="section-title">
-        <span>📚 跨市場與政府核心指標：互動評測 ＆ 判讀教學</span>
-        <span style="font-size: 0.8rem; color: var(--text-muted);">修改任意數值，上方「均衡開關 / 總經引擎 / 熱錢監測」即時聯動</span>
-      </div>
-
-      <div class="ind-grid">
-        <div class="ind-card">
-          <div class="ind-header">
-            <div><div class="ind-title">1. 非農就業 (NFP)</div><div class="ind-source">美國勞工統計局</div></div>
-            <span class="ind-badge badge-ok" id="badge-nfp">就業強韌</span>
-          </div>
-          <div class="ind-input-wrap"><input type="number" id="in-nfp" value="165" step="10" oninput="updateAllEngines()"><span class="ind-unit">千人 (K)</span></div>
-          <div class="ind-guide"><b>&gt;150K</b> 經濟強勁但易推升通膨；跌破 <b>50K 或轉負</b>為衰退警鐘。</div>
-        </div>
-
-        <div class="ind-card">
-          <div class="ind-header">
-            <div><div class="ind-title">2. 美國失業率</div><div class="ind-source">美國勞工統計局</div></div>
-            <span class="ind-badge badge-ok" id="badge-unemp">低檔健康</span>
-          </div>
-          <div class="ind-input-wrap"><input type="number" id="in-unemp" value="4.1" step="0.1" oninput="updateAllEngines()"><span class="ind-unit">%</span></div>
-          <div class="ind-guide"><b>&lt;4.3%</b> 勞動市場緊俏；快速跳升逾 0.5% 或破 <b>4.8%</b> 代表裁員潮起。</div>
-        </div>
-
-        <div class="ind-card">
-          <div class="ind-header">
-            <div><div class="ind-title">3. 美國 CPI 年增率</div><div class="ind-source">美國勞工統計局</div></div>
-            <span class="ind-badge badge-hot" id="badge-cpi">通膨黏著</span>
-          </div>
-          <div class="ind-input-wrap"><input type="number" id="in-cpi" value="3.7" step="0.1" oninput="updateAllEngines()"><span class="ind-unit">%</span></div>
-          <div class="ind-guide">聯準會目標 <b>2.0%</b>。卡在 <b>3.0% 以上</b>將鎖死降息與寬鬆空間。</div>
-        </div>
-
-        <div class="ind-card">
-          <div class="ind-header">
-            <div><div class="ind-title">4. Fed 基準利率</div><div class="ind-source">FOMC 利率決策</div></div>
-            <span class="ind-badge badge-warn" id="badge-fed">限制性高檔</span>
-          </div>
-          <div class="ind-input-wrap"><input type="number" id="in-fed" value="3.88" step="0.25" oninput="updateAllEngines()"><span class="ind-unit">%</span></div>
-          <div class="ind-guide">觀察<b>實質利率 (Fed - CPI)</b>：正值越大代表貨幣越緊縮，高估值承壓。</div>
-        </div>
-
-        <div class="ind-card">
-          <div class="ind-header">
-            <div><div class="ind-title">5. 美債 10Y 殖利率</div><div class="ind-source">全球資產定價之錨</div></div>
-            <span class="ind-badge badge-hot" id="badge-tnx">估值高壓</span>
-          </div>
-          <div class="ind-input-wrap"><input type="number" id="in-tnx" value="5.02" step="0.1" oninput="updateAllEngines()"><span class="ind-unit">%</span></div>
-          <div class="ind-guide">逼近或破 <b>5.0%</b> 觸發遠離均衡警戒，對高本益比成長股形成強烈殺估值。</div>
-        </div>
-
-        <div class="ind-card">
-          <div class="ind-header">
-            <div><div class="ind-title">6. 利差 (10Y - 2Y)</div><div class="ind-source">FRED / 債市結構</div></div>
-            <span class="ind-badge badge-warn" id="badge-curve">正斜率警戒</span>
-          </div>
-          <div class="ind-input-wrap"><input type="number" id="in-curve" value="0.35" step="0.05" oninput="updateAllEngines()"><span class="ind-unit">%</span></div>
-          <div class="ind-guide">歷史衰退多發生在<b>倒掛解除、重新轉正陡峭化</b>後的 6～12 個月內。</div>
-        </div>
-
-        <div class="ind-card">
-          <div class="ind-header">
-            <div><div class="ind-title">7. 高收益債利差</div><div class="ind-source">馬克斯信用指標</div></div>
-            <span class="ind-badge badge-hot" id="badge-hy">利差過窄/貪婪</span>
-          </div>
-          <div class="ind-input-wrap"><input type="number" id="in-hy" value="3.20" step="0.2" oninput="updateAllEngines()"><span class="ind-unit">%</span></div>
-          <div class="ind-guide"><b>&lt;3.5%</b> 市場過度樂觀（宜防禦）；<b>≥5.5%</b> 信用緊縮觸發遠離均衡。</div>
-        </div>
-
-        <div class="ind-card">
-          <div class="ind-header">
-            <div><div class="ind-title">8. VIX 恐慌指數</div><div class="ind-source">CBOE 隱含波動率</div></div>
-            <span class="ind-badge badge-warn" id="badge-vix">過度平靜</span>
-          </div>
-          <div class="ind-input-wrap"><input type="number" id="in-vix" value="21.7" step="1" oninput="updateAllEngines()"><span class="ind-unit">點</span></div>
-          <div class="ind-guide"><b>&lt;16</b> 防備心極低（忌開槓桿）；<b>≥28</b> 進入反身性恐慌波動期。</div>
-        </div>
-
-        <div class="ind-card">
-          <div class="ind-header">
-            <div><div class="ind-title">9. DXY 美元指數</div><div class="ind-source">索羅斯匯率反身性</div></div>
-            <span class="ind-badge badge-warn" id="badge-dxy">偏強吸金</span>
-          </div>
-          <div class="ind-input-wrap"><input type="number" id="in-dxy" value="104.9" step="0.5" oninput="updateAllEngines()"><span class="ind-unit">點</span></div>
-          <div class="ind-guide"><b>≥106</b> 且伴隨高美債利率，將引發全球投機熱錢回流美元，抽乾新興市場。</div>
-        </div>
-
-        <div class="ind-card">
-          <div class="ind-header">
-            <div><div class="ind-title">10. 美元 / 新台幣</div><div class="ind-source">外資熱錢風向球</div></div>
-            <span class="ind-badge badge-warn" id="badge-twd">貶值承壓</span>
-          </div>
-          <div class="ind-input-wrap"><input type="number" id="in-twd" value="33.01" step="0.1" oninput="updateAllEngines()"><span class="ind-unit">TWD</span></div>
-          <div class="ind-guide">突破 <b>32.5</b> 以上代表外資匯出壓力顯著，台股反彈易受壓抑。</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 模組 4：小散戶實戰資金再平衡 ＋ 索羅斯「歷時實驗」假說檢驗室 -->
-    <section class="section-card">
-      <div class="section-title">
-        <span>⚖️ 小散戶實戰執行：資產再平衡 ＆ 索羅斯「歷時實驗」假說檢驗</span>
+        <span>⚖️ 小散戶實戰執行：全天候 2.0 資金再平衡 ＆ 索羅斯「歷時實驗」生存防線</span>
         <span style="font-size: 0.8rem; color: #93c5fd;">單位：新台幣（萬元）‧ 支援瀏覽器本地自動存檔</span>
       </div>
 
       <div class="bottom-grid">
-        <!-- 左側：小散戶再平衡試算器 -->
+        <!-- 左側：小散戶全天候 2.0 再平衡試算器 -->
         <div class="calc-container">
-          <h4 style="color: #fbbf24; font-size: 1rem;">💰 部位再平衡與高水條款回撤</h4>
+          <h4 style="color: #fbbf24; font-size: 1rem;">💰 小散戶真實部位試算 ＆ 全天候 2.0 建議配置</h4>
           <div class="input-row">
             <div class="input-group">
               <label for="cashInput">手頭現金 / 高利活存 (萬)</label>
@@ -591,8 +804,8 @@
               <input type="number" id="riskInput" value="200" step="5" oninput="calculateRebalance()">
             </div>
             <div class="input-group">
-              <label for="targetInput">目標持股比例上限 (%)</label>
-              <input type="number" id="targetInput" value="50" step="5" min="5" max="95" oninput="calculateRebalance()">
+              <label for="targetInput">股票部位上限 (%)</label>
+              <input type="number" id="targetInput" value="45" step="5" min="5" max="90" oninput="calculateRebalance()">
             </div>
             <div class="input-group">
               <label for="hwmInput">歷史最高總資產 (萬)</label>
@@ -602,12 +815,12 @@
 
           <div class="calc-results">
             <div class="res-box">
-              <h5>目前投資組合總資產 ＆ 高水回撤</h5>
+              <h5>目前總資產 ＆ 高水條款 (High-Water Mark) 回撤</h5>
               <div class="res-val" id="totalAsset">300.0 萬元</div>
               <div class="res-sub" id="hwmStatus">--</div>
             </div>
             <div class="res-box">
-              <h5>當前實際持股比重</h5>
+              <h5>當前實際股票比重 vs 目標上限</h5>
               <div class="res-val" id="currentRatio">66.7%</div>
               <div class="res-sub" id="ratioDiffText">--</div>
             </div>
@@ -617,22 +830,35 @@
               <div class="res-sub" id="actionDetail">--</div>
             </div>
           </div>
+
+          <!-- 全天候 2.0 具體金額拆解表 -->
+          <div style="background:#0b0f19; border:1px solid #233354; border-radius:8px; padding:0.9rem;">
+            <div style="font-size:0.84rem; font-weight:700; color:#93c5fd; margin-bottom:0.4rem;">
+              🛡️ 依你目前總資產換算的「全天候 2.0」防禦配置參考（應對高債務與通膨黏著）
+            </div>
+            <table class="alloc-table" id="allWeatherTable">
+              <!-- JS 動態填入 -->
+            </table>
+          </div>
         </div>
 
-        <!-- 右側：索羅斯整合 4：歷時實驗假說檢驗與生存減半機制 -->
+        <!-- 右側：索羅斯「歷時實驗」假說檢驗與生存減半機制 -->
         <div class="calc-container" style="border-color: #4c1d95;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem;">
             <h4 style="color: #d8b4fe; font-size: 1rem;">🧪 索羅斯「歷時實驗」假說與生存防線</h4>
             <span style="font-size: 0.74rem; color: #94a3b8;" id="saveStatus">已連接本地存檔</span>
           </div>
+          <p style="font-size: 0.81rem; color: var(--text-muted);">
+            索羅斯把每次進場視為「科學假說檢驗」：看錯不可恥，硬拗才會出局。一旦市場走勢觸發你寫下的證偽條件，立刻點擊紅色按鈕把股票上限砍半求生。
+          </p>
 
           <div class="input-group">
             <label for="hypoText">1. 我的核心市場假說 (Hypothesis)</label>
-            <textarea id="hypoText" placeholder="例：台股融資殺破 135% 洗淨浮額後，AI 資本支出支撐權值股打出第二隻腳反彈..."></textarea>
+            <textarea id="hypoText" placeholder="例：美債 10Y 在 5% 附近見頂回落，且台股融資殺破 135% 完成清洗後，AI 龍頭股將迎來波段反彈..."></textarea>
           </div>
           <div class="input-group">
             <label for="falsifyText">2. 明確證偽條件 (Falsification Trigger — 何時承認我看錯？)</label>
-            <textarea id="falsifyText" placeholder="例：若跌破前波低點且融資不減反增，或美債 10Y 站上 5.2% 導致熱錢加速外逃..."></textarea>
+            <textarea id="falsifyText" placeholder="例：若 10Y 美債衝破 5.25%、台幣貶破 33 且台股跌破前低時融資不減反增..."></textarea>
           </div>
 
           <div class="btn-row">
@@ -651,13 +877,13 @@
   </div>
 
   <footer>
-    <p>宏觀週期、台股去槓桿與反身性實戰儀表板 ‧ 結合 Dalio / Marks / Soros 框架 ‧ 僅供個人投資紀律研究</p>
+    <p>全域宏觀週期、世界秩序與反身性實戰儀表板 ‧ 結合 Dalio / Marks / Soros 完整指標體系 ‧ 僅供個人投資紀律研究</p>
   </footer>
 
   <script>
-    let currentRecommendedPct = 50;
-    const STORAGE_KEY_LOGS = 'soros_hypothesis_logs_v1';
-    const STORAGE_KEY_DRAFT = 'soros_hypothesis_draft_v1';
+    let currentRecommendedPct = 45;
+    const STORAGE_KEY_LOGS = 'soros_hypothesis_logs_v2';
+    const STORAGE_KEY_DRAFT = 'soros_hypothesis_draft_v2';
 
     function setBadge(id, text, type) {
       const el = document.getElementById(id);
@@ -668,10 +894,11 @@
 
     function updateAllEngines() {
       const delevState = runDeleveragingEngine();
-      runMacroAndSorosEngine(delevState);
+      runMacroAndSynthesisEngine(delevState);
       calculateRebalance();
     }
 
+    // 1. 台股去槓桿止跌引擎
     function runDeleveragingEngine() {
       let greenCount = 0;
 
@@ -728,24 +955,6 @@
         }
       });
 
-      const colText = document.getElementById('collateralText');
-      if (maint <= 135 && mDrop >= 25) {
-        colText.innerText = '強制清算能量已大規模釋放，抵押品與信貸的負向反身性螺旋接近尾聲。';
-      } else if (maint <= 142 && mDrop < 20) {
-        colText.innerText = '⚠️ 危險！維持率逼近追繳線但融資減幅不足，代表散戶仍在硬撐，隨時可能觸發「時間壓縮式」連鎖斷頭急殺！';
-      } else {
-        colText.innerText = '信貸抵押品正處於消化調整期，需持續追蹤融資餘額是否同步減肥。';
-      }
-
-      const regText = document.getElementById('regulatorText');
-      if (legVal === 'red') {
-        regText.innerText = '⚠️ 處於「管制者干預緩衝期」（禁空令/放寬維持率）。人為托底會讓市場逼近深淵又退縮，拉長出清時間，切忌把第一波反彈當成真底！';
-      } else if (legVal === 'yellow') {
-        regText.innerText = '干預效應遞減，市場正回歸真實供需測試前低，密切觀察跌停家數是否收斂。';
-      } else {
-        regText.innerText = '市場已通過無外力干預的第二隻腳檢驗，籌碼結構趨於自然穩定。';
-      }
-
       const banner = document.getElementById('delevBanner');
       const icon = document.getElementById('delevIcon');
       const verdict = document.getElementById('delevVerdict');
@@ -757,37 +966,47 @@
         banner.className = 'delev-banner state-green';
         icon.innerText = '🟢';
         verdict.innerText = '去槓桿接近尾聲（可啟動分批佈局）';
-        advice.innerText = `已有 ${greenCount} 項止跌訊號轉綠！負向反身性清算大幅消化，可將現金分 3~4 批逢低承接市值型 ETF 或績優龍頭（仍嚴禁融資）。`;
+        advice.innerText = `已有 ${greenCount} 項止跌訊號轉綠！負向反身性清算大幅消化，可將預留現金分成 3~4 批，逢低承接市值型 ETF 或績優龍頭（仍嚴禁融資）。`;
         countEl.style.color = '#34d399';
       } else if (greenCount === 2) {
         banner.className = 'delev-banner state-yellow';
         icon.innerText = '🟡';
         verdict.innerText = '進入洗盤中後段（高度警戒、準備子彈）';
-        advice.innerText = `目前 2 項達標，斷頭賣壓已消化一部分，但仍缺最後的量縮或第二隻腳確認。先挑好口袋名單，靜待第 3 顆綠燈亮起。`;
+        advice.innerText = `目前 2 項達標，斷頭賣壓已消化一部分，但仍缺最後的量縮或第二隻腳確認。先挑好口袋名單，靜待第 3 顆綠燈亮起再進場。`;
         countEl.style.color = '#fbbf24';
       } else {
         banner.className = 'delev-banner state-red';
         icon.innerText = '🔴';
         verdict.innerText = '去槓桿尚未結束（嚴禁接刀）';
-        advice.innerText = `目前僅 ${greenCount} 項達標。融資浮額或外資賣壓尚未清洗乾淨，請抱緊現金、絕不使用融資或正 2 抄底。`;
+        advice.innerText = `目前僅 ${greenCount} 項達標。融資浮額或外資賣壓尚未清洗乾淨，請抱緊現金、絕不使用融資或正 2 抄底，寧可錯過最低點也不接半山腰的刀。`;
         countEl.style.color = '#f87171';
       }
 
-      return { maint, mDrop, greenCount };
+      return { maint, mDrop, greenCount, legVal };
     }
 
-    function runMacroAndSorosEngine(delevState) {
+    // 2. 全域總經引擎 ＋ 多指標交叉組合診斷矩陣
+    function runMacroAndSynthesisEngine(delevState) {
       const nfp = parseFloat(document.getElementById('in-nfp').value) || 0;
       const unemp = parseFloat(document.getElementById('in-unemp').value) || 0;
       const cpi = parseFloat(document.getElementById('in-cpi').value) || 0;
+      const be = parseFloat(document.getElementById('in-be').value) || 0;
       const fed = parseFloat(document.getElementById('in-fed').value) || 0;
       const tnx = parseFloat(document.getElementById('in-tnx').value) || 0;
+      const tips = parseFloat(document.getElementById('in-tips').value) || 0;
       const curve = parseFloat(document.getElementById('in-curve').value) || 0;
+      const debt = parseFloat(document.getElementById('in-debt').value) || 0;
       const hy = parseFloat(document.getElementById('in-hy').value) || 0;
       const vix = parseFloat(document.getElementById('in-vix').value) || 0;
       const dxy = parseFloat(document.getElementById('in-dxy').value) || 0;
       const twd = parseFloat(document.getElementById('in-twd').value) || 0;
+      const gold = parseFloat(document.getElementById('in-gold').value) || 0;
 
+      const ordDebt = document.getElementById('ord-debt').value;
+      const ordInternal = document.getElementById('ord-internal').value;
+      const ordExternal = document.getElementById('ord-external').value;
+
+      // 單項徽章更新
       let growthScore = 50;
       if (nfp >= 150) { growthScore += 25; setBadge('badge-nfp', '就業強韌', 'badge-ok'); }
       else if (nfp >= 60) { growthScore += 10; setBadge('badge-nfp', '溫和擴張', 'badge-ok'); }
@@ -800,20 +1019,42 @@
       growthScore = Math.max(5, Math.min(98, growthScore));
 
       let infScore = 50;
-      if (cpi >= 3.2) { infScore += 25; setBadge('badge-cpi', '通膨黏著', 'badge-hot'); }
+      if (cpi >= 3.2) { infScore += 20; setBadge('badge-cpi', '通膨黏著', 'badge-hot'); }
       else if (cpi >= 2.5) { infScore += 10; setBadge('badge-cpi', '略高目標', 'badge-warn'); }
-      else if (cpi >= 1.5) { infScore -= 20; setBadge('badge-cpi', '溫和受控', 'badge-ok'); }
-      else { infScore -= 35; setBadge('badge-cpi', '通縮風險', 'badge-cold'); }
+      else if (cpi >= 1.5) { infScore -= 15; setBadge('badge-cpi', '溫和受控', 'badge-ok'); }
+      else { infScore -= 30; setBadge('badge-cpi', '通縮風險', 'badge-cold'); }
 
-      if (tnx >= 5.0) { infScore += 25; setBadge('badge-tnx', '極端高壓', 'badge-hot'); }
-      else if (tnx >= 4.5) { infScore += 18; setBadge('badge-tnx', '估值高壓', 'badge-hot'); }
-      else if (tnx >= 3.8) { infScore += 5; setBadge('badge-tnx', '中性偏高', 'badge-warn'); }
-      else { infScore -= 15; setBadge('badge-tnx', '寬鬆友善', 'badge-ok'); }
+      if (be >= 2.5) { infScore += 12; setBadge('badge-be', '預期升溫', 'badge-hot'); }
+      else if (be >= 2.25) { infScore += 5; setBadge('badge-be', '預期偏高', 'badge-warn'); }
+      else { infScore -= 10; setBadge('badge-be', '預期受控', 'badge-ok'); }
 
-      setBadge('badge-fed', fed - cpi > 1.0 ? '實質緊縮' : fed > 3.5 ? '限制性高檔' : '寬鬆刺激', fed > 3.5 ? 'badge-warn' : 'badge-ok');
+      if (tnx >= 5.0) { infScore += 18; setBadge('badge-tnx', '極端高壓', 'badge-hot'); }
+      else if (tnx >= 4.5) { infScore += 12; setBadge('badge-tnx', '估值高壓', 'badge-hot'); }
+      else if (tnx >= 3.8) { infScore += 3; setBadge('badge-tnx', '中性偏高', 'badge-warn'); }
+      else { infScore -= 12; setBadge('badge-tnx', '寬鬆友善', 'badge-ok'); }
+
+      if (tips >= 2.3) { infScore += 12; setBadge('badge-tips', '高實質利率', 'badge-hot'); }
+      else if (tips >= 1.5) { infScore += 5; setBadge('badge-tips', '實質偏緊', 'badge-warn'); }
+      else { infScore -= 12; setBadge('badge-tips', '實質寬鬆', 'badge-ok'); }
+
+      setBadge('badge-fed', fed - cpi > 0.5 ? '實質緊縮' : fed > 3.5 ? '限制性高檔' : '寬鬆刺激', fed > 3.5 ? 'badge-warn' : 'badge-ok');
       setBadge('badge-curve', curve < 0 ? '倒掛緊縮' : curve <= 0.6 ? '正斜率警戒' : '陡峭擴張', curve < 0 ? 'badge-hot' : curve <= 0.6 ? 'badge-warn' : 'badge-ok');
       infScore = Math.max(5, Math.min(98, infScore));
 
+      // 債務與世界秩序壓力
+      let debtScore = 40;
+      if (debt >= 120) { debtScore += 30; setBadge('badge-debt', '長週期頂峰債務', 'badge-hot'); }
+      else if (debt >= 95) { debtScore += 15; setBadge('badge-debt', '債務偏高', 'badge-warn'); }
+      else { debtScore -= 15; setBadge('badge-debt', '財政健康', 'badge-ok'); }
+
+      if (ordDebt === 'decline') debtScore += 10;
+      if (ordInternal === 'decline') debtScore += 10;
+      if (ordExternal === 'decline') debtScore += 10;
+      debtScore = Math.max(10, Math.min(98, debtScore));
+
+      setBadge('badge-gold', (tips >= 2.0 && gold >= 2500) ? '信用對沖強勢' : '避險儲備', (tips >= 2.0 && gold >= 2500) ? 'badge-warn' : 'badge-ok');
+
+      // 情緒鐘擺
       let sentScore = 50;
       if (hy <= 3.5) { sentScore += 25; setBadge('badge-hy', '利差過窄/貪婪', 'badge-hot'); }
       else if (hy <= 4.8) { setBadge('badge-hy', '信用正常', 'badge-ok'); }
@@ -826,32 +1067,34 @@
       else { sentScore -= 35; setBadge('badge-vix', '極端恐慌', 'badge-cold'); }
       sentScore = Math.max(5, Math.min(98, sentScore));
 
-      setBadge('badge-dxy', dxy >= 106 ? '強勢吸金' : dxy >= 102 ? '偏強整理' : '美元轉弱', dxy >= 106 ? 'badge-hot' : dxy >= 102 ? 'badge-warn' : 'badge-ok');
-      setBadge('badge-twd', twd >= 32.5 ? '貶值提款' : twd >= 31.8 ? '中性震盪' : '台幣轉升', twd >= 32.5 ? 'badge-hot' : twd >= 31.8 ? 'badge-warn' : 'badge-ok');
+      setBadge('badge-dxy', dxy >= 105.5 ? '強勢吸金' : dxy >= 102 ? '偏強整理' : '美元轉弱', dxy >= 105.5 ? 'badge-hot' : dxy >= 102 ? 'badge-warn' : 'badge-ok');
+      setBadge('badge-twd', twd >= 32.5 ? '外資偏匯出' : twd >= 31.8 ? '中性震盪' : '台幣轉升', twd >= 32.5 ? 'badge-hot' : twd >= 31.8 ? 'badge-warn' : 'badge-ok');
 
-      const hotMoneyDrain = (tnx >= 4.5 && dxy >= 105.5 && twd >= 32.5);
-      const hotMoneyBox = document.getElementById('hotMoneyBox');
-      const hotMoneyText = document.getElementById('hotMoneyText');
-      if (hotMoneyDrain) {
-        hotMoneyBox.style.borderLeftColor = '#ef4444';
-        setBadge('hotMoneyBadge', '熱錢抽離共振', 'badge-hot');
-        hotMoneyText.innerText = `美債 10Y (${tnx}%) ＋ 強勢美元 (DXY ${dxy}) ＋ 台幣貶破 ${twd} 形成三殺共振！投機熱錢正加速回流美元，即使台股基本面佳也須壓低持股上限（自動扣除 5% 防禦緩衝）。`;
-      } else if (dxy < 102 && twd < 31.8) {
-        hotMoneyBox.style.borderLeftColor = '#10b981';
-        setBadge('hotMoneyBadge', '熱錢回流新興市場', 'badge-ok');
-        hotMoneyText.innerText = `美元走弱 (DXY ${dxy}) 搭配台幣升值 (${twd})，國際投機熱錢正向亞股與台股流入，形成正向資金反身性助推。`;
-      } else {
-        hotMoneyBox.style.borderLeftColor = '#f59e0b';
-        setBadge('hotMoneyBadge', '熱錢拉鋸整理', 'badge-warn');
-        hotMoneyText.innerText = `匯率與利差處於拉鋸狀態（DXY ${dxy} / USD-TWD ${twd}），未出現失控的單邊熱錢逃逸，留意美元是否進一步轉強。`;
-      }
+      // 更新四維分數條
+      document.getElementById('barGrowth').style.width = growthScore + '%';
+      document.getElementById('scoreGrowthText').innerText = (growthScore >= 60 ? '強韌' : growthScore >= 40 ? '放緩' : '衰退') + ` (${growthScore}/100)`;
+      document.getElementById('barGrowth').style.background = growthScore >= 60 ? '#10b981' : growthScore >= 40 ? '#f59e0b' : '#ef4444';
 
+      document.getElementById('barInflation').style.width = infScore + '%';
+      document.getElementById('scoreInflationText').innerText = (infScore >= 65 ? '高壓' : infScore >= 45 ? '溫和偏高' : '受控') + ` (${infScore}/100)`;
+      document.getElementById('barInflation').style.background = infScore >= 65 ? '#ef4444' : infScore >= 45 ? '#f59e0b' : '#10b981';
+
+      document.getElementById('barDebt').style.width = debtScore + '%';
+      document.getElementById('scoreDebtText').innerText = (debtScore >= 70 ? '高債務轉折期' : debtScore >= 45 ? '債務累積中' : '結構穩健') + ` (${debtScore}/100)`;
+      document.getElementById('barDebt').style.background = debtScore >= 70 ? '#a855f7' : debtScore >= 45 ? '#f59e0b' : '#10b981';
+
+      document.getElementById('barSentiment').style.width = sentScore + '%';
+      document.getElementById('scoreSentimentText').innerText = (sentScore >= 65 ? '偏貪婪/無防備' : sentScore >= 40 ? '中性平衡' : '恐慌/撿便宜區') + ` (${sentScore}/100)`;
+      document.getElementById('barSentiment').style.background = sentScore >= 65 ? '#f59e0b' : sentScore >= 40 ? '#3b82f6' : '#10b981';
+
+      // 索羅斯均衡切換橫幅
+      const hotMoneyDrain = (tnx >= 4.5 && dxy >= 105.0 && twd >= 32.5);
       const farReasons = [];
       if (vix >= 28) farReasons.push(`VIX 飆破 ${vix}`);
-      if (tnx >= 5.0) farReasons.push(`10Y 美債達 ${tnx}%`);
+      if (tnx >= 5.0) farReasons.push(`10Y 美債站上 ${tnx}%`);
+      if (tips >= 2.5) farReasons.push(`10Y 實質利率達 ${tips}%`);
       if (hy >= 5.5) farReasons.push(`高收債利差擴大至 ${hy}%`);
       if (delevState.maint > 0 && delevState.maint <= 135) farReasons.push(`台股維持率殺破 ${delevState.maint}%`);
-      if (hotMoneyDrain && tnx >= 4.8) farReasons.push('美債/美元/台幣熱錢三殺共振');
 
       const regimeBar = document.getElementById('regimeBar');
       const regimePill = document.getElementById('regimePill');
@@ -862,62 +1105,127 @@
         regimeBar.className = 'regime-bar regime-far';
         regimePill.className = 'regime-pill pill-far';
         regimePill.innerText = '⚡ 遠離均衡模式 (Far-From-Equilibrium：反身性主導)';
-        regimeReason.innerText = `觸發警報：${farReasons.join(' ‧ ')}`;
-        regimeDesc.innerHTML = `<strong>傳統本益比估值暫時失效！</strong>價格波動正反過來破壞基本面與抵押品價值。此時嚴禁左側硬拗或開槓桿，一切以<strong>「生存優先」</strong>與下方台股止跌綠燈為準。`;
+        regimeReason.innerText = `觸發項目：${farReasons.join(' ‧ ')}`;
+        regimeDesc.innerHTML = `<strong>傳統本益比估值暫時失效！</strong>高利率或清算壓力正反過來改變基本面與流動性。此時嚴禁左側硬拗或開槓桿，一切以<strong>「生存優先、保留現金與黃金」</strong>為最高原則。`;
       } else {
         regimeBar.className = 'regime-bar regime-near';
         regimePill.className = 'regime-pill pill-near';
         regimePill.innerText = '⚖️ 接近均衡模式 (Near-Equilibrium：常態週期)';
-        regimeReason.innerText = '跨市場指標處於常態區間，尚未觸發極端反身性螺旋';
-        regimeDesc.innerText = '認知與現實的背離處於可控範圍。請依循下方「達利歐四象限」與「馬克斯溫度計」執行紀律再平衡。';
+        regimeReason.innerText = '跨市場指標尚未觸發極端失衡閥值';
+        regimeDesc.innerText = '認知與現實的背離處於可控範圍。請依循下方「達利歐四象限」與「組合診斷矩陣」執行紀律再平衡。';
       }
 
-      document.getElementById('barGrowth').style.width = growthScore + '%';
-      document.getElementById('scoreGrowthText').innerText = (growthScore >= 60 ? '強韌' : growthScore >= 40 ? '放緩' : '衰退') + ` (${growthScore}/100)`;
-      document.getElementById('barGrowth').style.background = growthScore >= 60 ? '#10b981' : growthScore >= 40 ? '#f59e0b' : '#ef4444';
-
-      document.getElementById('barInflation').style.width = infScore + '%';
-      document.getElementById('scoreInflationText').innerText = (infScore >= 65 ? '高壓' : infScore >= 45 ? '溫和偏高' : '受控') + ` (${infScore}/100)`;
-      document.getElementById('barInflation').style.background = infScore >= 65 ? '#ef4444' : infScore >= 45 ? '#f59e0b' : '#10b981';
-
-      document.getElementById('barSentiment').style.width = sentScore + '%';
-      document.getElementById('scoreSentimentText').innerText = (sentScore >= 65 ? '偏貪婪/無防備' : sentScore >= 40 ? '中性平衡' : '恐慌/撿便宜區') + ` (${sentScore}/100)`;
-      document.getElementById('barSentiment').style.background = sentScore >= 65 ? '#f59e0b' : sentScore >= 40 ? '#3b82f6' : '#10b981';
-
+      // 達利歐四象限與總結建議
       ['q-goldilocks', 'q-reflation', 'q-deflation', 'q-stagflation'].forEach(id => document.getElementById(id).classList.remove('active'));
       const stageTitle = document.getElementById('stageTitle');
       const stageForecast = document.getElementById('stageForecast');
 
-      let basePct = 50;
+      let basePct = 45;
       if (growthScore >= 55 && infScore < 60) {
         document.getElementById('q-goldilocks').classList.add('active');
         stageTitle.innerText = '擴張期：金髮女孩經濟（成長穩健、通膨溫和）';
-        basePct = sentScore >= 75 ? 60 : 70;
-        stageForecast.innerHTML = `<strong>未來 3~6 個月預估：</strong>經濟健康且利率壓力低，多頭延續機率高。聚焦主流成長股與市值型 ETF，僅需留意 VIX 過低時不開槓桿。`;
+        basePct = sentScore >= 75 ? 55 : 65;
+        stageForecast.innerHTML = `<strong>環境解讀：</strong>成長動能健康且折現利率壓力可控，多頭趨勢延續性佳。但考量世界秩序仍處於高債務轉折期，建議股票上限控制在 <b>${basePct}%</b>，其餘配置短債與黃金。`;
       } else if (growthScore >= 55 && infScore >= 60) {
         document.getElementById('q-reflation').classList.add('active');
-        stageTitle.innerText = '晚週期：通膨黏著與高利率拉鋸期';
-        basePct = sentScore >= 70 ? 50 : 55;
-        stageForecast.innerHTML = `<strong>未來 3~6 個月預估：</strong>就業撐住底盤，但通膨黏著迫使長端美債維持高檔，降息空間受限。股市易呈高檔震盪與殺估值格局，宜保留高息現金。`;
+        stageTitle.innerText = '晚週期：通膨黏著、高實質利率與大國債務拉鋸期';
+        basePct = sentScore >= 70 ? 45 : 50;
+        stageForecast.innerHTML = `<strong>環境解讀：</strong>就業強韌撐住經濟，但通膨黏著（CPI ${cpi}%）與高實質利率（${tips}%）正對高估值股市形成緊箍咒，加上高債務/GDP（${debt}%）限制政策空間。<b>建議採「全天候 2.0 防禦配置（股票上限 ${basePct}%）」</b>，逢大漲分批減碼，重兵停泊於高息短債與黃金。`;
       } else if (growthScore < 55 && infScore >= 60) {
         document.getElementById('q-stagflation').classList.add('active');
-        stageTitle.innerText = '高風險警報：停滯性通膨風險';
-        basePct = 35;
-        stageForecast.innerHTML = `<strong>未來 3~6 個月預估：</strong>經濟轉弱但央行因通膨無法救市，股債雙殺風險高。強烈建議大幅壓低風險資產，保留大量現金避險。`;
+        stageTitle.innerText = '高風險警報：停滯性通膨風險（成長放緩＋通膨高企）';
+        basePct = 30;
+        stageForecast.innerHTML = `<strong>環境解讀：</strong>達利歐模型中最棘手的環境——經濟轉弱但央行因通膨無法放水救市，股債雙殺風險高。<b>強烈建議將股票降至 ${basePct}% 以下</b>，保留大量高息現金與黃金避險。`;
       } else {
         document.getElementById('q-deflation').classList.add('active');
-        stageTitle.innerText = sentScore <= 35 ? '衰退築底期：恐慌釋放與救市前夕' : '衰退初期：成長降溫與獲利下修';
-        basePct = sentScore <= 35 ? 60 : 40;
+        stageTitle.innerText = sentScore <= 35 ? '衰退築底期：恐慌釋放與央行救市前夕' : '衰退初期：成長降溫與企業獲利下修';
+        basePct = sentScore <= 35 ? 55 : 35;
         stageForecast.innerHTML = sentScore <= 35
-          ? `<strong>未來 3~6 個月預估：</strong>經濟轉弱且市場極度恐慌，央行具備大幅降息空間，可待台股去槓桿雷達轉綠後分批逢低佈局。`
-          : `<strong>未來 3~6 個月預估：</strong>經濟動能轉弱但情緒尚未完全反映，先降低持股等待信用利差擴大後的真正便宜買點。`;
+          ? `<strong>環境解讀：</strong>經濟轉弱且市場已進入恐慌（高信用利差/高 VIX），央行具備大幅降息印鈔空間，<b>可待台股止跌綠燈達 3 顆後，將持股逐步拉升至 ${basePct}%</b>。`
+          : `<strong>環境解讀：</strong>經濟動能明顯轉弱，但市場情緒尚未完全反映衰退風險。<b>建議先將持股降至 ${basePct}%</b>，耐心等待信用利差擴大後的真正便宜買點。`;
       }
 
-      if (hotMoneyDrain) {
-        basePct = Math.max(25, basePct - 5);
-      }
+      if (hotMoneyDrain) basePct = Math.max(25, basePct - 5);
       currentRecommendedPct = basePct;
       document.getElementById('recEquityPct').innerText = currentRecommendedPct + '%';
+
+      // 生成「多指標交叉組合診斷矩陣」
+      renderComboMatrix({ nfp, cpi, be, tnx, tips, debt, hy, vix, dxy, twd, gold, hotMoneyDrain, delevState });
+    }
+
+    function renderComboMatrix(m) {
+      const matrix = document.getElementById('comboMatrix');
+
+      // 組合 1：估值與折現壓力組合 (NFP + CPI + 10Y + TIPS)
+      const combo1HighPressure = (m.tnx >= 4.5 && m.tips >= 2.0);
+      const c1Class = combo1HighPressure ? 'alert-red' : (m.tnx >= 4.0 ? 'alert-warn' : 'alert-green');
+      const c1Tag = combo1HighPressure ? '殺估值高壓' : (m.tnx >= 4.0 ? '震盪拉鋸' : '估值順風');
+      const c1Text = combo1HighPressure
+        ? `非農 (${m.nfp}K) 撐住經濟，但 CPI (${m.cpi}%) 黏著把 10Y 名目利率推至 ${m.tnx}%、實質利率推至 ${m.tips}%。這組訊號代表「基本面沒壞，但資金折現分母太貴」，高本益比成長股會反覆面臨獲利了結賣壓。`
+        : `目前 10Y 名目利率 (${m.tnx}%) 與實質利率 (${m.tips}%) 壓力可控，搭配通膨預期 (${m.be}%) 未失控，企業獲利折現環境相對友善。`;
+      const c1Act = combo1HighPressure
+        ? '操作指令：絕不追高本夢比題材股；持股集中於高自由現金流龍頭，並把部分資金轉入 1~3 年短債 ETF 賺取無風險高息。'
+        : '操作指令：可正常持有市值型 ETF 與主流成長股，沿 10 日線與月線分批操作。';
+
+      // 組合 2：儲備貨幣與熱錢流向組合 (10Y + DXY + USD/TWD)
+      const c2Class = m.hotMoneyDrain ? 'alert-red' : (m.dxy < 102 && m.twd < 31.8 ? 'alert-green' : 'alert-warn');
+      const c2Tag = m.hotMoneyDrain ? '熱錢抽離三殺' : (m.dxy < 102 && m.twd < 31.8 ? '資金回流亞股' : '匯率拉鋸');
+      const c2Text = m.hotMoneyDrain
+        ? `美債 10Y (${m.tnx}%) ＋ 美元指數 (${m.dxy}) ＋ 台幣貶至 ${m.twd} 形成共振！全球投機熱錢正被美國高利率吸走，外資在台股傾向把反彈當成提款換匯的機會。`
+        : `美元指數 (${m.dxy}) 與台幣匯率 (${m.twd}) 尚未出現失控的單邊逃逸，外資賣壓趨於結構性換股而非全面撤退。`;
+      const c2Act = m.hotMoneyDrain
+        ? '操作指令：台股指數反彈遇壓機率高，持股上限自動下調 5%；保留美元短債或高利活存，等待台幣止貶橫盤再加碼。'
+        : '操作指令：觀察外資期貨淨空單是否同步縮減，若台幣轉升即可提高台股配置比重。';
+
+      // 組合 3：世界秩序債務與貨幣信用組合 (Debt/GDP + 10Y Breakeven + Gold)
+      const creditHedgeStrong = (m.debt >= 115 && m.gold >= 2500);
+      const c3Class = creditHedgeStrong ? 'alert-warn' : 'alert-green';
+      const c3Tag = creditHedgeStrong ? '法幣信用對沖啟動' : '主權信用平穩';
+      const c3Text = creditHedgeStrong
+        ? `美國聯邦債務/GDP 高達 ${m.debt}%，且在實質利率 (${m.tips}%) 不低的情況下，黃金仍站穩 ${m.gold} 美元高檔。這印證達利歐《變化中的世界秩序》警示：各國央行與大資金正買入黃金，對沖長期債務貨幣化與地緣分裂風險。`
+        : `債務負擔 (${m.debt}%) 與通膨預期 (${m.be}%) 處於可消化區間，黃金維持常態避險波動。`;
+      const c3Act = creditHedgeStrong
+        ? '操作指令：不要把 20 年期長債當成唯一避險工具！將防禦倉位拆成「30% 短債/現金 ＋ 15% 黃金」，同時防範利率上升與法幣稀釋。'
+        : '操作指令：維持 10% 黃金作為長期投資組合壓艙石即可，無須過度追價。';
+
+      // 組合 4：安全邊際與進場時機組合 (HY Spread + VIX + 台股去槓桿燈號)
+      const panicOpportunity = (m.hy >= 5.2 || m.vix >= 28) && m.delevState.greenCount >= 3;
+      const complacentTrap = (m.hy <= 3.5 && m.vix <= 17);
+      const c4Class = panicOpportunity ? 'alert-green' : (complacentTrap ? 'alert-red' : 'alert-warn');
+      const c4Tag = panicOpportunity ? '恐慌出清撿便宜區' : (complacentTrap ? '低波動貪婪陷阱' : '籌碼洗盤觀察期');
+      const c4Text = panicOpportunity
+        ? `信用利差擴大 (${m.hy}%)、VIX 飆升 (${m.vix})，且台股去槓桿雷達已有 ${m.delevState.greenCount}/5 項轉綠！馬克斯「別人恐懼」與索羅斯「清算尾聲」訊號同步浮現。`
+        : complacentTrap
+        ? `高收益債利差僅 ${m.hy}%、VIX 僅 ${m.vix}，代表美股信用與選擇權市場幾乎沒有為下跌買保險（防備心極低），但台股去槓桿尚未洗淨（${m.delevState.greenCount}/5 綠燈）。`
+        : `目前台股止跌綠燈為 ${m.delevState.greenCount}/5，且 VIX (${m.vix}) 處於中間地帶，市場仍在消化槓桿與財報預期差。`;
+      const c4Act = panicOpportunity
+        ? '操作指令：啟動「分 3 批抄底計畫」！動用預留現金分批買進市值型 ETF（0050/006208/VOO），嚴禁使用融資。'
+        : complacentTrap
+        ? '操作指令：高檔不追價、不開槓桿！若手中股票比重超過目標上限，趁市場平靜時分批賣出鎖住獲利。'
+        : '操作指令：耐心等待台股去槓桿雷達亮起第 3 顆綠燈，或等 VIX 急升恐慌釋放後再出手。';
+
+      matrix.innerHTML = `
+        <div class="combo-card ${c1Class}">
+          <div class="combo-header"><span>1. 估值與折現壓力 (NFP + CPI + 10Y + TIPS)</span><span class="ind-badge badge-warn">${c1Tag}</span></div>
+          <div class="combo-body">${c1Text}</div>
+          <div class="combo-action">👉 ${c1Act}</div>
+        </div>
+        <div class="combo-card ${c2Class}">
+          <div class="combo-header"><span>2. 儲備貨幣與熱錢流向 (10Y + DXY + USD/TWD)</span><span class="ind-badge badge-warn">${c2Tag}</span></div>
+          <div class="combo-body">${c2Text}</div>
+          <div class="combo-action">👉 ${c2Act}</div>
+        </div>
+        <div class="combo-card ${c3Class}">
+          <div class="combo-header"><span>3. 世界秩序債務與信用對沖 (Debt/GDP + 黃金)</span><span class="ind-badge badge-warn">${c3Tag}</span></div>
+          <div class="combo-body">${c3Text}</div>
+          <div class="combo-action">👉 ${c3Act}</div>
+        </div>
+        <div class="combo-card ${c4Class}">
+          <div class="combo-header"><span>4. 情緒鐘擺與籌碼洗淨度 (HY利差 + VIX + 維持率)</span><span class="ind-badge badge-warn">${c4Tag}</span></div>
+          <div class="combo-body">${c4Text}</div>
+          <div class="combo-action">👉 ${c4Act}</div>
+        </div>
+      `;
     }
 
     function applyRecommendedPct() {
@@ -925,10 +1233,11 @@
       calculateRebalance();
     }
 
+    // 3. 小散戶再平衡與全天候 2.0 計算
     function calculateRebalance() {
       const cash = parseFloat(document.getElementById('cashInput').value) || 0;
       const risk = parseFloat(document.getElementById('riskInput').value) || 0;
-      const targetPct = parseFloat(document.getElementById('targetInput').value) || 50;
+      const targetPct = parseFloat(document.getElementById('targetInput').value) || 45;
       const hwm = parseFloat(document.getElementById('hwmInput').value) || 0;
 
       const total = cash + risk;
@@ -944,8 +1253,8 @@
         } else {
           const dd = ((total - hwm) / hwm) * 100;
           hwmStatusElem.innerText = dd <= -5
-            ? `⚠️ 距高點 (${hwm}萬) 回撤 ${dd.toFixed(1)}%，已觸發 5% 高水警戒！`
-            : `距高點 (${hwm}萬) 回撤 ${dd.toFixed(1)}%（5% 安全容許區內）`;
+            ? `⚠️ 距高點 (${hwm}萬) 回撤 ${dd.toFixed(1)}%，已觸發 5% 高水防禦警戒！`
+            : `距高點 (${hwm}萬) 回撤 ${dd.toFixed(1)}%（5% 容許區內）`;
           hwmStatusElem.style.color = dd <= -5 ? '#ef4444' : '#94a3b8';
         }
       }
@@ -957,11 +1266,11 @@
 
       if (diffPct > 0.1) {
         ratioElem.style.color = '#ef4444';
-        ratioDiffElem.innerText = `超出目標上限 ${diffPct.toFixed(1)}%`;
+        ratioDiffElem.innerText = `超出建議上限 ${diffPct.toFixed(1)}%（股票過重）`;
         ratioDiffElem.style.color = '#ef4444';
       } else if (diffPct < -5) {
         ratioElem.style.color = '#60a5fa';
-        ratioDiffElem.innerText = `低於目標上限 ${Math.abs(diffPct).toFixed(1)}%（現金充裕）`;
+        ratioDiffElem.innerText = `低於建議上限 ${Math.abs(diffPct).toFixed(1)}%（現金充裕）`;
         ratioDiffElem.style.color = '#60a5fa';
       } else {
         ratioElem.style.color = '#34d399';
@@ -975,9 +1284,9 @@
         const pctOfHoldings = risk > 0 ? (diff / risk) * 100 : 0;
         actionElem.innerText = `分批賣出 ${diff.toFixed(1)} 萬元`;
         actionElem.style.color = '#10b981';
-        actionDetailElem.innerText = `約佔現有持股 ${pctOfHoldings.toFixed(1)}%，建議分 2~3 次調節換回現金`;
+        actionDetailElem.innerText = `約佔現有持股 ${pctOfHoldings.toFixed(1)}%，建議逢紅盤分 2~3 次調節換回現金／短債`;
       } else if (diff < -0.1) {
-        actionElem.innerText = `可伺機布局 ${Math.abs(diff).toFixed(1)} 萬元`;
+        actionElem.innerText = `保留現金 / 可伺機布局 ${Math.abs(diff).toFixed(1)} 萬元`;
         actionElem.style.color = '#60a5fa';
         actionDetailElem.innerText = `待上方「台股去槓桿雷達」亮起 3 顆綠燈後，再分 3 批承接`;
       } else {
@@ -985,8 +1294,49 @@
         actionElem.style.color = '#3b82f6';
         actionDetailElem.innerText = '目前股現比與目標完全吻合';
       }
+
+      // 動態計算「全天候 2.0」五大資產金額
+      const awTable = document.getElementById('allWeatherTable');
+      const eqPct = targetPct;
+      const remPct = Math.max(0, 100 - eqPct);
+      const cashShortPct = Math.round(remPct * 0.55);
+      const goldPct = Math.round(remPct * 0.25);
+      const midBondPct = Math.max(0, remPct - cashShortPct - goldPct);
+
+      awTable.innerHTML = `
+        <thead>
+          <tr><th>資產類別</th><th>建議比重</th><th>對應金額</th><th>小散戶實戰工具對應</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>全球與台股核心股</strong></td>
+            <td style="color:#fbbf24; font-family:monospace;">${eqPct}%</td>
+            <td style="font-family:monospace;">${(total * eqPct / 100).toFixed(1)} 萬</td>
+            <td>0050 / 006208 / VOO</td>
+          </tr>
+          <tr>
+            <td><strong>高息現金 ＆ 短天期美債</strong></td>
+            <td style="color:#34d399; font-family:monospace;">${cashShortPct}%</td>
+            <td style="font-family:monospace;">${(total * cashShortPct / 100).toFixed(1)} 萬</td>
+            <td>高利活存 / 00865B / SGOV</td>
+          </tr>
+          <tr>
+            <td><strong>黃金（非主權信用對沖）</strong></td>
+            <td style="color:#d8b4fe; font-family:monospace;">${goldPct}%</td>
+            <td style="font-family:monospace;">${(total * goldPct / 100).toFixed(1)} 萬</td>
+            <td>黃金存摺 / 00635U</td>
+          </tr>
+          <tr>
+            <td><strong>中天期公債（衰退保險）</strong></td>
+            <td style="color:#60a5fa; font-family:monospace;">${midBondPct}%</td>
+            <td style="font-family:monospace;">${(total * midBondPct / 100).toFixed(1)} 萬</td>
+            <td>00697B / IEF（不重押長債）</td>
+          </tr>
+        </tbody>
+      `;
     }
 
+    // 4. 索羅斯歷時實驗：假說日記與生存減半
     function loadHypothesisData() {
       try {
         const draft = JSON.parse(localStorage.getItem(STORAGE_KEY_DRAFT) || '{}');
@@ -1020,7 +1370,7 @@
       }
       container.innerHTML = logs.map(entry => `
         <div class="log-item ${entry.isSurvival ? 'log-survival' : ''}">
-          <div class="log-meta">${entry.time} ‧ 當時持股上限: ${entry.targetPct}%</div>
+          <div class="log-meta">${entry.time} ‧ 當時股票上限: ${entry.targetPct}%</div>
           <div><strong>${entry.isSurvival ? '⚠️ 生存減半觸發：' : '📌 假說：'}</strong>${entry.hypo}</div>
           ${entry.falsify ? `<div style="color:#94a3b8; margin-top:2px;"><b>證偽條件：</b>${entry.falsify}</div>` : ''}
         </div>
@@ -1051,7 +1401,7 @@
 
     function triggerSurvivalHalving() {
       const targetEl = document.getElementById('targetInput');
-      const oldPct = parseFloat(targetEl.value) || 50;
+      const oldPct = parseFloat(targetEl.value) || 45;
       const newPct = Math.max(5, Math.round(oldPct / 2));
       targetEl.value = newPct;
       calculateRebalance();
@@ -1062,7 +1412,7 @@
       logs.unshift({
         time: new Date().toLocaleString('zh-TW', { hour12: false }),
         targetPct: `${oldPct}% ➔ ${newPct}%`,
-        hypo: `承認誤判，目標持股上限強制減半 (${oldPct}% ➔ ${newPct}%)。原假說：${hypo}`,
+        hypo: `承認誤判，股票上限強制減半 (${oldPct}% ➔ ${newPct}%)。原假說：${hypo}`,
         falsify,
         isSurvival: true
       });
